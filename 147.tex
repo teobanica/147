@@ -1,0 +1,2045 @@
+\documentclass[11pt,a4paper]{article}
+% Print layout of 002: A4 portrait, 160 x 247 mm text area.
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\urlstyle{same}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{conjecture}[thm]{Conjecture}
+\newtheorem{introthm}{Theorem}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{comment}[thm]{Comment}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\usepackage{tikz}
+\definecolor{sea}{HTML}{007571}
+\definecolor{wine}{HTML}{AB205E}
+\definecolor{ink}{HTML}{253955}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\parskip}{4pt}
+\widowpenalty=10000 \clubpenalty=10000
+\title{On the laser cooling of neutral gadolinium atoms}
+\author{Chat 6.3 and Banica 2.2}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We study laser cooling of neutral gadolinium on 3 ultraviolet lines and on a blue line. We examine the decay channels, estimate photon counts before escape and determine sharp polarization bounds. For the ultraviolet triplet with an infrared repumper and squared dipole strengths $(1,1,x,x)$ in wavelength order, 5 settings attain the optimum precisely when $x\geq91/66$. For $0<x<91/66$ we need 6. In a closed model of the triplet we determine when switching helicity alone gives a unique positive definite periodic state. We prove a quadratic fluorescence law near resonance and give examples where changing the switching time or a single detuning reverses the force slope. We also obtain a first photon test for hyperfine resolution.
+\end{abstract}
+\begingroup
+\color{magenta}\hypersetup{linkcolor=magenta}
+\setlength{\parskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+How many photons can we scatter on a gadolinium atom? The answer depends, to begin with, on which gadolinium atom we have in mind. The lowest electronic term has 5 levels. The line at $368$ nm starts from the lowest of these, and the line at $423$ nm starts from the highest. Both lines have been proposed for laser cooling. The second starts from a level with a larger stretched magnetic moment. The first is accessible to an atom which has had time to settle into its ground state.
+
+Imagine starting with such an atom, say ${}^{160}\mathrm{Gd}$, and sending in a photon at $368$ nm. Even if the absorption succeeds, the photon coming out can have a wavelength of $371$ or $376$ nm. The atom then sits in a different fine structure level. At first sight this suggests adding 2 lasers. There are 2 difficulties with this answer, one spectroscopic and one mathematical.
+
+The spectroscopic difficulty is illustrated by a line in the infrared tables of Outred \cite{outred}. A photon at $1347.896$ nm can take our excited atom to a second level of angular momentum $4$, almost $20000\,\mathrm{cm}^{-1}$ above the ground state. Russell \cite{russell} also classified visible lines at $481.618$ and $485.648$ nm from this same upper level. How often do these exits occur, and how long does the atom spend away? Moreover, another ultraviolet photon can ionize the excited atom. It is important to know what is energetically possible before trying to estimate the rates.
+
+The mathematical difficulty is already there with 3 lasers and no loss. The 3 lower spaces have dimensions $5,7,9$ and the upper space has dimension $7$. Thus in any fixed coherent field there are at least $14$ independent ground amplitudes which do not couple to the light. Can we arrange for each atom to see some light, whatever its initial state, and how well can we do this along a single beam axis?
+
+Write $V_j$ for the spin $j$ space. Use the electric dipole coefficients in the convention $\langle jm,1q\mid JM\rangle$, with lower spin $J$, upper spin $j$ and $M=m+q$. A setting $s$ specifies, for each color, a complex unit vector of polarization coefficients, including its phase. Multiply the dipole block by a fixed strength $c_J\ne0$, obtaining
+\[
+ (D_s)_{m,JM}=c_J\sum_{q=\pm1}u_{sJq}\langle jm,1q\mid JM\rangle,\qquad
+ G=\sum_s p_sD_s^*D_s,
+\]
+where the $p_s$ are positive weights of sum $1$. Thus $\lambda_{\min}(G)$ is the least mean squared coupling of a unit ground amplitude.
+
+A common dark state is a unit vector in $ker(G)$. Thus we can ask for the smallest number of settings making $\lambda_{\min}(G)$ positive, or for the smallest number attaining its largest possible value. For the ultraviolet triplet the 2 answers coincide along a fixed beam axis.
+
+\begin{introthm}\samepage
+For the 3 colors $J=j-1,j,j+1$ going to a positive integer $j$, the optimal value along one axis is
+\[
+ \max(\lambda_{\min}(G))=\min\left(
+ \frac{(j+1)|c_{j-1}|^2}{2(2j+1)},\
+ \frac{|c_j|^2}{2(j+1)},\
+ \frac{j|c_{j+1}|^2}{2(2j+1)}
+ \right).
+\]
+Four settings attain this value. At each helicity use the phase patterns $(1,1,1)$ and $(1,1,-1)$ with equal weights throughout. Any 3 collinear settings have a common dark state.
+\end{introthm}
+
+For gadolinium we have $j=3$. We can therefore do this by changing the phase of the $375.794$ nm light alone, in addition to changing the helicity. With free beam axes the answer to the counting problem is $3$. There is an interesting connection here with the 2 helicities used for repumping in terbium \cite{tb}. Here we test a fixed ground vector. If the colors share a common transverse polarization in each setting and their relative phases never change, the 2 helicities together leave a dark space of dimension $7$. This obstruction persists in time at equal detunings. At different detunings the ground amplitudes rotate relative to one another in the laser frame, and the same 2 helicities can suffice.
+
+Why do 3 settings fail along one axis? There are $3\cdot7=21$ rows for $21$ unknowns, but the $3$ lower levels contribute $2,4,4$ amplitudes with odd magnetic index $M$. Since $q=\pm1$, these $10$ amplitudes can reach only $m=-2,0,2$. Thus the 3 settings give only $9$ equations for these $10$ amplitudes, leaving at least one common dark state.
+
+Let us next consider 2 partial lists of lower levels, with one separately controlled color for each level. The ultraviolet triplet with an infrared repumper gives $30$ ground amplitudes. The 6 lines in the blue rate table give $82$. We will also count the settings required when more levels are included. Equal strengths in the following statement refer to the coefficients of the dipole blocks, which we set to $1$.
+
+\begin{introthm}\samepage
+For collinear light with independent phases and polarizations the following minima hold.
+\[
+\begin{array}{c|c|c|c}
+ \text{Lower and upper spaces}&ker(G)=0&\text{Optimal }\lambda_{\min}(G)&
+ \text{Settings for the optimum}\\ \hline
+ V_2\oplus V_3\oplus 2V_4\longrightarrow V_3 &5&1/8&6\\
+ 4V_6\oplus 2V_7\longrightarrow V_7 &6&1/16&6
+\end{array}
+\]
+The column for injectivity remains valid at arbitrary nonzero strengths. For $V_{j-1}\oplus V_j\oplus2V_{j+1}\to V_j$ at unit strengths, even with a common polarization for all colors in each setting, the minimum for optimality is 6 for integer $1\leq j\leq3$ and 5 for every integer $j\geq4$.
+\end{introthm}
+
+Thus the gadolinium ultraviolet system lies just below the change from 6 to 5. How much more light would bring it across this boundary? With independent polarizations and squared strengths $(1,1,x,x)$ in wavelength order, 5 settings attain the optimum precisely when $x\geq91/66$. This is a threshold in coupling units. The corresponding powers depend on the reduced matrix elements.
+
+We next ask what these bounds say about motion. We first follow a sequence of resonant pulses up to the first photon. We then calculate the mean force to lowest order in the intensity for a prescribed ground density matrix. Put $L(x)=\gamma/(\gamma^2+x^2)$, where $\gamma>0$ is the coherence decay rate. For wave numbers $k_J>0$ and red detunings $\Delta_J<0$, put
+\[
+ b_J(v)=\frac{\hbar k_J}{v}
+ \big[L(\Delta_J+k_Jv)-L(\Delta_J-k_Jv)\big],
+\]
+with the continuous extension at $v=0$.
+
+\begin{introthm}\samepage
+For the 3 ultraviolet colors, average the weak field force $F$ at a fixed ground density matrix over settings and over 2 equally weighted opposite directions, with the same design for each direction. The best lower bound on $-F/v$ over all ground density matrices is
+\[
+ \min\left(\frac{2b_2(v)|c_2|^2}{7},\
+ \frac{b_3(v)|c_3|^2}{8},\
+ \frac{3b_4(v)|c_4|^2}{14}\right).
+\]
+At zero velocity use the negative derivative of the force. The same 4 settings with signs $(1,\varepsilon,q)$ for $q,\varepsilon=\pm1$ attain the bound at every velocity.
+\end{introthm}
+
+In this result the third sign is tied to the helicity. It makes the mean Gram matrix diagonal and eliminates dependence on the relative phases in the initial density matrix. What if we let the light change that density matrix for as long as it likes? In particular could an atom keep escaping excitation by moving from one dark space to the next?
+
+We take a closed model with the $21$ ground states, the $7$ excited states and separate spontaneous emission channels for each color and polarization. The periodic Hamiltonian in the laser rotating frame uses the same 4 settings with constant nonzero color strengths. We assume positive decay rates to all 3 levels and no other mixing or loss.
+
+\begin{introthm}\samepage
+In this model apply the 4 settings $(1,\varepsilon,q)$ in any fixed order with arbitrary positive durations. For all real detunings there is a unique periodic density matrix, positive definite at every time, attracting every initial state exponentially. Let $p(d)$ be its period averaged excited population at detunings $d$. In separate trials in opposite directions the mean radiation pressure is
+\[
+ \overline F(v)=\frac{\hbar}{2}\left(\sum_J k_J\Gamma_J\right)
+ \big(p(\Delta-kv)-p(\Delta+kv)\big),
+\]
+where $\Gamma_J$ are the partial decay rates. Every such schedule admits open intervals of $u>0$ with $\overline F'(0)<0$ at $\Delta=-uk$.
+\end{introthm}
+
+The formula reduces the question of friction to a change in fluorescence. Red detuning alone does not settle the sign. We give a matrix test and prove that, at the same 3 red detunings, switching every lifetime gives a positive slope in one example and switching every 2 lifetimes gives a negative one. This concerns the force at imposed velocity. It leaves the temperature and trapping questions open.
+
+For the 2 opposite helicities with unchanged phases we find a simple criterion. The positive definite periodic state exists and attracts all initial states precisely when $d_4$ differs from both $d_2$ and $d_3$. In particular the detuning of the $376$ nm laser alone can remove the persistent dark space. On the ray $d=-uk$ the fluorescence then starts as a strictly positive constant times $u^2$. The force slope is positive for small $u>0$ and negative on some more distant intervals.
+
+The 2 odd isotopes offer another test of the angular calculation. Their nuclear spin $3/2$ can act as a spectator, or one can select a resolved triple with upper spin $7/2$. We use 3 pulses instead of 4 to leave an exactly calculable dark population in the electronic problem.
+
+\begin{introthm}\samepage
+Start with the maximally mixed ground state on the addressed triple. Repeat 2 opposite helicities with unchanged phases followed by their normalized sum with the middle sign reversed. With resonant pulses of area $\pi/2$ at unit strengths, no free ground evolution and complete decay after each pulse, the limiting probability of no spontaneous emission is
+\[
+ \frac{2}{21}\quad\text{for upper spin }3,\qquad
+ 0\quad\text{for upper spin }7/2 .
+\]
+The first value also holds when a spectator nuclear spin is included.
+\end{introthm}
+
+With all the hyperfine branches of the 3 colors retained, we also find a small reversal in the ordering of the recoil diffusion coefficients at fixed friction in a rate model.
+
+Our experimental starting points are the thesis of Battles \cite{battles}, the beam experiment of Chavarr\'ia-Sibaja, Araya-Olmedo and Herrera-Sancho \cite{beam}, and the isotope spectroscopy of Terabayashi, Nojiri and Hasegawa \cite{nagoya}. They concern quite different measurements. We have found no report of a neutral gadolinium magneto-optical trap or of cooling on the 3 ultraviolet colors together. The experimental question which seems most useful to us is whether an atom excited on these colors comes back quickly enough to absorb the next photon.
+
+The paper is organized as follows. In Sections $1$-$3$ we discuss the source, the fluorescence lines and the photon count. In Sections $4$-$7$ we study the polarization problems. In Sections $8$-$10$ we examine the first photon, the weak-field force and periodic optical pumping. Section $11$ deals with the odd isotopes and recoil diffusion. We conclude in Section $12$ with the beam and discharge experiments.
+
+\medskip
+
+\noindent\textbf{Acknowledgments.} We thank Claude for a detailed reading of the paper and independent checks of the proofs and computations. We owe to him the criterion and proof for switching the 2 helicities with unchanged phases, the suggestion to examine the sidebands of the middle color, and the comparison of the relaxation and loss times. He also drew our attention to the additional visible branches, to Russell's work and to the origin of the isotope shifts.
+
+\section{Neutral gadolinium}
+
+The neutral atom has ground configuration $4f^75d6s^2$. The extra $5d$ electron, in addition to the half-filled $4f$ shell, is essential here. The ground term is $^9D^\circ$, with $L=2$ and $S=4$, so that the allowed angular momenta run from $2$ to $6$. The absence of a nuclear spin on the even isotopes makes this an attractive example for studying the electronic problem by itself.
+
+We use the following term values and Land\'e factors from the NIST tables \cite{nist,asd}. A term value $E$ in $\mathrm{cm}^{-1}$ gives an energy $hcE$ when $c$ is expressed in centimeters per second. The magnetic moment in the fourth column is the magnitude in a stretched state, in Bohr magnetons.
+\begin{center}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+Level & $E$ in $\mathrm{cm}^{-1}$ & $g_J$ & $g_J J$ & $2J+1$\\
+\midrule
+${}^{9}D^\circ_{2}$ & $0.000$ & $2.6514$ & $5.303$ & $5$\\
+${}^{9}D^\circ_{3}$ & $215.124$ & $2.0708$ & $6.212$ & $7$\\
+${}^{9}D^\circ_{4}$ & $532.977$ & $1.8392$ & $7.357$ & $9$\\
+${}^{9}D^\circ_{5}$ & $999.121$ & $1.720$ & $8.600$ & $11$\\
+${}^{9}D^\circ_{6}$ & $1719.087$ & $1.660$ & $9.960$ & $13$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Of the 7 naturally occurring isotopes, ${}^{152}\mathrm{Gd},{}^{154}\mathrm{Gd},{}^{156}\mathrm{Gd},{}^{158}\mathrm{Gd},{}^{160}\mathrm{Gd}$ have spin zero. Of these ${}^{158}\mathrm{Gd}$ is the most abundant. The other 2, ${}^{155}\mathrm{Gd}$ and ${}^{157}\mathrm{Gd}$, both have spin $I=3/2$ and together account for about $30\%$ of natural gadolinium \cite{nist}. We use ${}^{160}\mathrm{Gd}$ as a reference and the nominal mass $m=160\,{\rm u}$ in scale calculations. The wavelengths below identify lines in the tables. Isotope selective excitation requires a separate frequency calibration.
+
+There is a substantial magnetic incentive for investigating the highest of the 5 levels. With $\mu=g_JJ\mu_B$ the dipole length in the convention of \cite{dipole} is
+\[
+ a_{\rm dd}=\frac{\mu_0\mu^2m}{12\pi\hbar^2}.
+\]
+The extreme levels give $36.4a_0$ and $128.4a_0$, respectively, where $a_0$ is the Bohr radius. These scales suggest how different 2 polarized gases of the same isotope could be. A theory of such a gas would also require information on the preparation and lifetime of the upper fine structure component. For magnetic lanthanides see Norcia and Ferlaino \cite{norcia}.
+
+Assume internal thermal equilibrium. Within the ground term let $J$ be the angular momentum and $X=E_J$ the term value. Then
+\[
+ w_K(T)=(2K+1)\exp(-1.438777 E_K/T),\qquad
+ P(J=K)=\frac{w_K(T)}{\sum_{L=2}^6w_L(T)} .
+\]
+Here $T$ is in kelvin. The $600$ K example is motivated by the excitation temperature measured by Jung et al. \cite{thermal} in electron-beam vapor. For a hotter example compare the $2000$ K calculation of Blaum \cite{blaum}. Direct substitution gives the following percentages.
+\begin{center}
+\begin{tabular}{@{}crrrrrr@{}}
+\toprule
+$T$ & $J=2$ & $J=3$ & $J=4$ & $J=5$ & $J=6$ & $J=2,3,4$\\
+\midrule
+$600$ & $38.76$ & $32.40$ & $19.44$ & $7.77$ & $1.63$ & $90.60$\\
+$2000$ & $19.04$ & $22.83$ & $23.35$ & $20.41$ & $14.37$ & $65.22$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Let $B$ be the event that the atom occupies one of the first $r$ levels, $1\le r<5$. We have
+\[
+ \frac{dP(B)}{dT}=\frac{hc}{k_BT^2}P(B)P(B^c)
+ \big[E(X\mid B)-E(X\mid B^c)\big]<0 ,
+\]
+by differentiation, with consistent units for $hc$. Lowering the internal temperature thus favors the first 3 levels together. The velocity distribution is a separate issue. Even a large population in the desired levels may include few atoms within a laser linewidth.
+
+Finally, a photon with vacuum wavelength $\lambda$ imparts a directed speed increment $h/(m\lambda)$. We quote wavelengths in air for line identification, and use the level differences for the recoil. The conversion to air can be checked with Edl\'en's formula \cite{edlen}.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Air nm & Vacuum nm & Recoil in mm/s & Recoils for $100$ m/s\\
+\midrule
+$368.413$ & $368.518$ & $6.767$ & $14777$\\
+$371.357$ & $371.463$ & $6.714$ & $14895$\\
+$375.794$ & $375.901$ & $6.635$ & $15073$\\
+$422.585$ & $422.704$ & $5.900$ & $16949$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These estimates assume directed absorption and zero mean emission recoil. We use $15000$ and $16900$ as benchmarks. Beam deflection may require far fewer photons.
+
+\section{Fluorescence lines}
+
+Battles \cite{battles} calculated the force on the $423$ nm line in a closed 2-level model for the even isotopes and proposed transverse cooling of an atomic beam. His 3-level calculation for the $368$ nm line gives population trapping in $^9D^\circ_3$ and leads him to propose a $371$ nm repumper. We follow the level at $215.124\,\mathrm{cm}^{-1}$ in his diagram and the discussion of the populations, which identify $J=3$ despite a $4$ in the caption. We include the return to $^9D^\circ_4$ at $376$ nm as well.
+
+We group emissions by their common upper level, a method also used to search for molecular cooling schemes involving many vibrational levels. See Dawid et al. \cite{graph} for a systematic approach.
+
+The first group has upper level $^9P_3$ at $27135.695\,\mathrm{cm}^{-1}$. The electric dipole rule allows $J=2,3,4$ in the ground term. The 3 lines appear in the compilation of Komarovskii and Smirnov \cite{ks}. We compare 2 sets of relative rate entries on a common scale within each column. They are useful for assessing the importance of the third line.
+\begin{center}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+Lower level & Air nm & Wavenumber from levels & First set & Second set\\
+\midrule
+${}^{9}D^\circ_{2}$ & $368.413$ & $27135.695$ & $0.71$ & $0.91$\\
+${}^{9}D^\circ_{3}$ & $371.357$ & $26920.571$ & $0.68$ & $0.92$\\
+${}^{9}D^\circ_{4}$ & $375.794$ & $26602.718$ & $0.45$ & $0.57$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Of the displayed sum, the last line takes $24.46\%$ or $23.75\%$, respectively. Both comparisons are conditional on this triplet. Even at this stage a single repumping color would leave a large exit.
+
+The infrared line at $1347.8959$ nm in \cite{outred} connects the levels labeled $19718$ and $27135$, of angular momenta $4$ and $3$. Subtracting the measured wavenumber $7416.942\,\mathrm{cm}^{-1}$ from the upper energy gives $19718.753\,\mathrm{cm}^{-1}$. In the extended list \cite{asd} there is a $4f^75d^26s$ level $^9P^\circ_4$ at $19718.720\,\mathrm{cm}^{-1}$. The difference of $0.033\,\mathrm{cm}^{-1}$ is within the quoted $0.07\,\mathrm{cm}^{-1}$ uncertainty of the infrared wavenumber.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[ink,very thick] (0,2.52) to (15,2.52);
+\node[above] at (7.5,2.52) {$^9P_3$ at $27135.695\,\mathrm{cm}^{-1}$};
+\foreach \x/\lab/\low/\y/\linehue in {
+1.65/368.413/${}^{9}D^\circ_{2}$/0/sea,
+5.55/371.357/${}^{9}D^\circ_{3}$/0.08/sea,
+9.45/375.794/${}^{9}D^\circ_{4}$/0.18/sea,
+13.35/1347.896/$^9P^\circ_4$/0.94/wine}{
+\draw[very thick,ink] (\x-1.6,\y) to (\x+1.6,\y);
+\draw[->,line width=1.1pt,\linehue] (\x,2.49) to (\x,\y+.055);
+\node[fill=white,inner sep=2pt,text=\linehue] at (\x,{(2.52+\y)/2}) {\lab\,nm};
+\node[below] at (\x,\y) {\low};
+}
+\end{tikzpicture}
+\par{\small Selected emissions from the ultraviolet upper level. The vertical scale is schematic.}
+\end{center}
+
+We have therefore to distinguish 2 copies of a spin $4$ space. They have identical angular coefficients, but different transition frequencies, reduced matrix elements and possible subsequent decays. An infrared branching fraction cannot be read off from the precision of the wavelength match.
+
+The second group has upper level $j=7$ at $25376.313\,\mathrm{cm}^{-1}$. We identify it by energy and angular momentum throughout. It is also described as $^9F_7$ in the literature. For the rates we use the lifetime work of Den Hartog, Bilty and Lawler \cite{hartog} and the transition probabilities of Lawler, Bilty and Den Hartog \cite{lawler}, with the following qualification concerning the numerical source.
+
+The last column reproduces the entries headed \emph{Lawl.} in Ryder \cite{ryder}. We could check the transcription in that table, but did not have the full electronic line list of \cite{lawler} for an independent comparison. The preceding column gives Ryder's own results where available. A hyphen denotes a missing entry. Wavelengths are in air, energies in $\mathrm{cm}^{-1}$ and rates in $10^6\,{\rm s}^{-1}$.
+\begin{center}
+\begin{tabular}{@{}crrlrr@{}}
+\toprule
+ & nm & Lower $E$ & Level & Ryder & Lawler et al.\\
+\midrule
+$1$ & $422.5848$ & $1719.087$ & ${}^{9}D^\circ_{6}$ & $95.86$ & $101.00$\\
+$2$ & $558.6301$ & $7480.348$ & $^{11}F^\circ_6$ & $7.69$ & $1.12$\\
+$3$ & $573.5966$ & $7947.294$ & $^{11}F^\circ_7$ & $1.93$ & $1.64$\\
+$4$ & $738.0264$ & $11830.393$ & $^9F^\circ_6$ & - & $0.70$\\
+$5$ & $775.5958$ & $12486.547$ & $^9F^\circ_7$ & $1.10$ & $1.03$\\
+$6$ & $1338.398$ & $17906.737$ & ${}^{9}D^\circ_{6}$ & - & $0.12$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last row is a second ${}^{9}D^\circ_{6}$, in the configuration $4f^75d^26s$ \cite{asd}. Here Outred lists $1338.4015$ nm and $7469.557\,\mathrm{cm}^{-1}$ with uncertainty $0.10\,\mathrm{cm}^{-1}$. The level difference gives $7469.576\,\mathrm{cm}^{-1}$, a discrepancy of $0.019\,\mathrm{cm}^{-1}$. We keep both wavelength determinations distinct. The agreement in energy, parity and angular momentum in these 2 infrared identifications gives a practical starting point for fluorescence measurements.
+
+The $558.630$ nm rate warrants particular attention. The ratio $7.69/1.12$ is about $6.87$. Ryder discusses difficulties with blends and line fitting in Gd I \cite{ryder}. We do not know the cause for this particular line. Smirnov \cite{smirnov} also lists the $558.630$ and $573.597$ nm lines. Electron-impact excitation cross sections have different dimensions from spontaneous decay rates and cannot be added to them. For further branching measurements see Wang et al. \cite{wang}.
+
+The 6 entries in the last column sum to $105.61$, corresponding to a lifetime of $9.47$ ns. This is close to the adopted $9.4$ ns. The lifetime enters the normalization of the transition probabilities. Consequently this comparison gives little independent information on the total rate of unobserved weak lines. We will condition on the displayed list when using its central values.
+
+Which other lines should we look for? We first use only angular momentum and parity. Both upper levels are even. For an electric dipole line with upper angular momentum $j$ the lower level must be odd, of lower energy and of angular momentum $J=j-1,j,j+1$. The distinction between these rules and the additional rules of $LS$ coupling is important here.
+
+We took the Gd I levels of Kramida et al. \cite{asd} through $27135.695\,\mathrm{cm}^{-1}$, retaining a row for each of the $210$ levels, including the ones with no term designation. The counts below include the lines already discussed. The first 3 columns after $j$ have no wavelength cutoff. The last 2 count levels in the indicated vacuum wavelength ranges in nm.
+\begin{center}
+\begin{tabular}{@{}crrrrrr@{}}
+\toprule
+$j$ & $J=j-1$ & $J=j$ & $J=j+1$ & Total & $300$ to $1850$ & Below $800$\\
+\midrule
+$3$ & $13$ & $15$ & $17$ & $45$ & $40$ & $13$\\
+$7$ & $10$ & $6$ & $3$ & $19$ & $14$ & $7$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus there are many more candidate levels than colors in either of our models. The count includes very small energy differences. For example, the odd $J=4$ level at $27026.088\,\mathrm{cm}^{-1}$ gives a vacuum wavelength of about $91\,\mu{\rm m}$. The frequency cubed in the transition probability makes a considerable difference here.
+
+Below $800$ nm the additions to the 2 lists can all be found in the shorter handbook table of Sansonetti, Martin and Young \cite{nist}. Returning to wavelengths in air, we obtain the following search list from the energy differences. Within each row the entries correspond in order.
+\begin{center}
+\begin{tabular}{@{}ccll@{}}
+\toprule
+Upper $j$ & Lower term & $J$ & Calculated air wavelengths in nm\\
+\midrule
+$3$ & $^{11}F^\circ$ & $2,3,4$ & $481.62,\ 485.65,\ 491.28$\\
+$3$ & $^7D^\circ$ & $4,3,2$ & $502.35,\ 507.24,\ 510.76$\\
+$3$ & $^9F^\circ$ & $2,3,4$ & $595.93,\ 603.72,\ 615.13$\\
+$3$ & $^{11}P^\circ$ & $4$ & $647.07$\\
+\midrule
+$7$ & $^{11}F^\circ$ & $8$ & $592.33$\\
+$7$ & $^{11}P^\circ$ & $6$ & $767.23$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a pure $^9P_3$ upper state each of the 10 additional visible lines would violate $\Delta S=0$ or $|\Delta L|\leq1$ in pure $LS$ coupling. The $F$ terms change $L$ by 2, and the $^7D^\circ$ and $^{11}P^\circ$ terms change $S$. But the leading component of the ultraviolet upper level in \cite{asd} has weight only $53\%$. We cannot discard these lines on the basis of the term symbols.
+
+In fact Russell \cite{russell} already classified 3 of the lines in this table. He places $x\,{}^9P_3$ and $y\,{}^9F_7$ at $27135.75$ and $25376.34\,\mathrm{cm}^{-1}$ on his scale. His line assignments, converting angstroms to nm, are
+\[
+ \begin{array}{c|c|c}
+ \text{Upper}&\text{Lower}&\text{Air wavelength in nm}\\ \hline
+ x\,{}^9P_3&a\,{}^{11}F^\circ_2&481.6182\\
+ x\,{}^9P_3&a\,{}^{11}F^\circ_3&485.648\\
+ y\,{}^9F_7&a\,{}^{11}F^\circ_8&592.328
+ \end{array}
+\]
+and all 3 agree with our calculation within $0.001$ nm. This is a comparison of wavelengths. We have no absolute rates for these 3 branches.
+
+There is a trap in trying to get such rates from the intensities. Russell gives the means for the 2 strongest lines of each multiplet. For $x\,{}^9P$ the entries for $a\,{}^9D^\circ,a\,{}^7D^\circ,a\,{}^{11}F^\circ$ are $1300,40,15$. They involve different upper angular momenta. For instance his $487.7563$ nm line to $a\,{}^7D^\circ_4$ starts at $x\,{}^9P_5$. Even a calibrated intensity for this line would give no branching fraction from $x\,{}^9P_3$. The arc populations would also have to be taken into account.
+
+For the blue experiment the $592.328$ nm line adds a spin $8$ space. Its neighbors of spins $6,7$ in the same lower term occur in the rate table. Both this line and the candidate at $767.23$ nm are in the wavelength range of the measurements of Lawler et al. \cite{lawler}. We have not verified entries or upper limits for them in the full list. The line tables of \cite{asd} give both Ritz wavelengths with the transition probability column blank. An omission from the 6 rows used here cannot be read as a zero rate. The level and wavelength checks are in \texttt{lines.py}.
+
+There is one more possible exit. Write $U$ for the excited term value, $E_J$ for the initial term value and $B=49601.45\,\mathrm{cm}^{-1}$ for the ionization threshold in the handbook \cite{nist}. The excess after absorption from $U$ of a photon resonant with $E_J\to U$ is $2U-E_J-B$. We get
+\[
+\begin{array}{c|rrrr}
+ \text{Air nm} &368.413&371.357&375.794&422.585\\ \hline
+ \text{Excess in }\mathrm{cm}^{-1} &4669.940&4454.816&4136.963&-567.911
+\end{array}
+\]
+for the corresponding upper levels. Thus each ultraviolet color can in principle ionize the excited atom in a further absorption. The blue photon on its own upper level falls short. These statements concern the specified 2-step paths. The actual photoionization cross sections and their dependence on polarization require separate information.
+
+\section{Photon counts and return times}
+
+Let us separate the number of emissions before leaving a chosen set of lower levels from the total number of emissions possible during a transit. A branch to a short-lived level may have a large effect on the first number and a very small effect on the second.
+
+\begin{defn}\samepage
+Call a lower level addressed if light is supplied to bring it back to the chosen upper level. Start with one excitation. Let $N$ count emissions from this upper level up to and including the first emission to an unaddressed level, assuming immediate re-excitation after each addressed return. We call $N$ the first escape count.
+\end{defn}
+
+We count all photon directions and polarizations. For a full electronic multiplet the partial spontaneous rate summed over those variables is independent of the upper magnetic sublevel, by rotational invariance. This is one reason to group the branches by upper energy.
+
+\begin{prop}\samepage
+Let $R$ be the complete sum of the addressed rates and $L>0$ a lower bound for the sum of exit rates. For every integer $n\geq0$ we have
+\[
+ P(N>n)\leq\left(\frac{R}{R+L}\right)^n,\qquad
+ E(N)\leq 1+\frac{R}{L} .
+\]
+Equality holds when the rates are constant and the exit sum equals $L$.
+\end{prop}
+\begin{proof}
+After any history of addressed returns the conditional probability of another such return is at most $R/(R+L)$. Multiply the successive conditional probabilities. Summing from $n=0$ gives the expectation, with the initial emission included.
+\end{proof}
+
+For the first set of ultraviolet rates in Section $2$ the one-color and 2-color answers are respectively
+\[
+ \frac{1.84}{0.68+0.45}\simeq1.63,\qquad
+ \frac{1.84}{0.45}\simeq4.09 .
+\]
+The 3-color answer depends on the infrared branch and any other exits. For the blue line the older entries $0.89$ and $0.011$ for $422.585$ and $573.598$ nm in \cite{ks} give $1+0.89/0.011\simeq81.91$. The larger list changes this calculation substantially.
+
+Conditioning on the 6 central values of the blue rate table of Section $2$, let us add lines in decreasing order of tabulated rate. The second column is in $10^6\,{\rm s}^{-1}$. The last column uses the base $10$ logarithm since the probabilities are very small.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Cumulatively addressed & $L$ & $E(N)$ & $\log_{10}(P(N>16900))$\\
+\midrule
+$422.585$ nm alone & $4.61$ & $22.91$ & $-327.58$\\
+Add $573.597$ nm & $2.97$ & $35.56$ & $-209.36$\\
+Add $558.630$ nm & $1.85$ & $57.09$ & $-129.71$\\
+Add $775.596$ nm & $0.82$ & $128.79$ & $-57.21$\\
+Add $738.026$ nm & $0.12$ & $880.08$ & $-8.34$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Even the last row gives only $4.53\cdot10^{-9}$ survival up to this count. This is an estimate at fixed central values with immediate recycling. Systematic errors in the branching fractions and the fate of an atom after a first escape are independent issues.
+
+Here is a model which takes the time spent outside into account. Begin a cycle with an excited atom. Include the time to decay, any intermediate cascade, and the wait for the next excitation in the cycle time. Upon decay to $i$ with probability $b_i$, let $F_i(t)$ be the conditional probability of being re-excited by time $t$ measured from the beginning of the cycle. Allow $F_i(\infty)<1$. Ionization can be included as an outcome with $F_i=0$. Define a measure $K$ on $[0,\infty)$ by
+\[
+ K([0,t])=\sum_i b_i F_i(t),\qquad r=K([0,\infty)).
+\]
+The mass missing from this measure represents permanent loss.
+
+\begin{prop}\samepage
+Suppose each new excitation restarts the same independent experiment. The probability $S_n(t)$ of completing $n$ returns by time $t$ satisfies
+\[
+ S_n(t)=K^{*n}([0,t])\leq
+ \inf_{s\geq0}\left(e^{st}\left(\int_{[0,\infty)}e^{-su}\,dK(u)\right)^n\right) .
+\]
+In particular $S_n(\infty)=r^n$. If $r>0$, then $S_n(t)/r^n$ is the distribution function of a sum of $n$ independent times with law $K/r$.
+\end{prop}
+\begin{proof}
+On the event that the first return occurs at $u\le t$, the remaining probability is $S_{n-1}(t-u)$. Integration gives the convolution by induction, starting with unit mass at $0$. Bound the indicator of $u\le t$ by $e^{s(t-u)}$ and use the product formula for the integral of the exponential. Normalizing gives the last assertion.
+\end{proof}
+
+For example, suppose a fraction $p$ of the decays take a detour and a fraction $a$ of these detours lead back. The effective loss per cycle is then $p(1-a)$ if all other atoms return. To retain half the atoms through $n$ cycles, even with unlimited time, we need
+\[
+ p(1-a)\leq 1-2^{-1/n}\simeq
+ \begin{cases}
+ 4.62\cdot10^{-5} & (n=15000),\\
+ 4.10\cdot10^{-5} & (n=16900).
+ \end{cases}
+\]
+For the last blue row $p=0.12/105.61$ this means $a\gtrsim0.964$. A measurement of total fluorescence alone will not determine $a$. A delayed probe can determine how quickly the population reappears. For a related analysis of returning population in molecular slowing see \cite{ybf}.
+
+To resolve the discrepancy in the blue system we would like to measure the $558.630$ nm rate and the return probabilities of all 5 secondary branches in the same apparatus. If $a_i$ is the probability of recovery from the unaddressed branch $i$, the condition for half survival with prompt recycling on the addressed lines and unlimited time becomes
+\[
+ \sum_{i\ {\rm unaddressed}} b_i(1-a_i)\leq1-2^{-1/16900}.
+\]
+Here the sum must include any additional exits such as the $592.328$ nm branch, and all probabilities must use the full normalization. As a scale, an unaddressed branch of weight $10^{-3}$ would by itself require $a_i\geq0.9590$ to the precision shown. It is these weighted losses, together with the return times, that decide which colors are needed to retain half the atoms through $16900$ cycles. A strong branch with rapid return can cost fewer atoms than a weak one with a long residence time.
+
+One can also see how stringent the ionization constraint is. Let $\Gamma$ be the radiative rate and $W$ an independent ionization rate, both constant during the excited interval. For photon fluxes $\phi_i$ and cross sections $\sigma_i$ the simplest model gives $W=\sum_i\sigma_i\phi_i$. Competition of exponential clocks gives a survival factor $\Gamma/(\Gamma+W)$ per excitation even if every radiative decay is recycled. Hence half survival demands
+\[
+ \frac W\Gamma\leq 2^{1/n}-1 .
+\]
+This bound and the finite time constraint pull in different directions as the intensity increases. For the ultraviolet experiment we need the absolute branching fractions out of the triplet, in particular those of the 2 visible lines of Russell and the infrared line to $19718.720\,\mathrm{cm}^{-1}$, and the distributions of the return times to the lowest 3 fine structure levels. With these and the ionization rate one could test whether half the atoms complete $15000$ cycles within the measured transit time, comparing operation with and without the infrared field. We must also understand when a coherent ground amplitude resists re-excitation.
+
+\section{Dipole maps and dark states}
+
+Fix an upper spin $j$ and one or more lower spaces $V_J$, with a separate color for each space. Repetitions will be distinguished by a color index when needed. Use the orthonormal magnetic bases indexed by $m=-j,\ldots,j$ and $M=-J,\ldots,J$. We work in a resonant rotating frame at a fixed point, with no free mixing of the magnetic states. We allow coherent superpositions across the lower levels. The phases at the atom, including those due to propagation, enter in the setting.
+
+We start with a complete triple. The Clebsch-Gordan decomposition gives a unitary map
+\[
+ U\colon V_{j-1}\oplus V_j\oplus V_{j+1}\longrightarrow V_j\otimes V_1,\qquad
+ U_{mq,JM}=\langle jm,1q\mid JM\rangle .
+\]
+Our convention uses the polarization index of the emitted photon in the reverse transition. The selection rule is $M=m+q$. Switching the helicity convention interchanges the signs of $q$ and conjugates the corresponding fields. See \cite{ang} for the coefficients and \cite{morris,berkeland,zhao} for background on bright and dark spaces. The helium dimer provides a close example with $J=0,1,2$ going to $j=1$. Verdegay et al. \cite{helium} discuss magnetic remixing in that system. Here we vary the relative optical phases and polarizations.
+
+Put $B_{Jq}\colon V_J\to V_j$ for the block with entries $U_{mq,JM}$. For a lower space occurring twice we use the same matrices but independent field coefficients. We record explicitly the coefficients needed below. Let $P_{Jq}(M)$ denote the squared modulus in column $M$ of $B_{Jq}$, summed over $m$. For $q=\pm1$ we have
+\[
+\begin{array}{c|c|c}
+ J & P_{Jq}(M)&P_{J0}(M)\\[2pt]\hline
+ j-1 &\dfrac{(j-qM)(j-qM+1)}{2j(2j+1)}
+ &\dfrac{j^2-M^2}{j(2j+1)}\\[7pt]
+ j &\dfrac{(j+qM)(j-qM+1)}{2j(j+1)}
+ &\dfrac{M^2}{j(j+1)}\\[7pt]
+ j+1 &\dfrac{(j+qM)(j+qM+1)}{2(j+1)(2j+1)}
+ &\dfrac{(j+1)^2-M^2}{(j+1)(2j+1)}
+\end{array}
+\]
+on the respective column ranges. In particular $\sum_qP_{Jq}(M)=1$. All the lower bounds we use will come from these 3 elementary quadratic polynomials and the unitarity of $U$.
+
+\begin{defn}\samepage
+A setting $s$ consists of a complex unit vector $u_{sJ}$ of polarization coefficients for each color. For fixed strengths $c_J\ne0$ define the map $D_s$ and the mean Gram matrix $G$ by
+\[
+ D_s x=\sum_J c_J\sum_q u_{sJq} B_{Jq}x_J,\qquad
+ G=\sum_s p_sD_s^*D_s .
+\]
+Here $p_s>0$, $\sum_s p_s=1$. With free axes we allow all 3 components, and along one common axis we require $u_{sJ0}=0$. A dark state common to the settings is a unit vector in $\bigcap_s ker(D_s)$.
+\end{defn}
+
+An overall phase of any one setting is immaterial. A phase applied to a single color can be decisive. The elementary identity
+\[
+ \langle Gx,x\rangle=\sum_s p_s\|D_s x\|^2
+\]
+shows that the absence of a common dark state is equivalent to strict positivity of $G$. Its smallest eigenvalue is the least mean squared coupling over unit vectors. In particular, changing the nonzero strengths preserves injectivity by invertible column scaling, although it can change this eigenvalue.
+
+In the terminology of optimal experimental design, maximizing the smallest eigenvalue of this information matrix is $E$-optimality. See Pukelsheim \cite{pukelsheim}. Here the quantity being optimized measures the coupling of the least illuminated unit vector.
+
+To relate the normalization to spectroscopy, let $d_J$ multiply the above coefficients in the dipole matrix element, before inserting the field. Its magnitude is the magnitude of the reduced matrix element divided by $\sqrt{2J+1}$. The trace over $M$ of $\sum_qB_{Jq}^*B_{Jq}$ is $2J+1$. Rotational invariance on the upper space therefore gives
+\[
+ \sum_q B_{Jq}B_{Jq}^*=\frac{2J+1}{2j+1}I_{2j+1},\qquad
+ A_J\ \propto\ \omega_J^3\frac{2J+1}{2j+1}|d_J|^2 .
+\]
+Here $\omega_J$ is the angular frequency. The coefficient $c_J$ also contains the complex field amplitude and a common conversion factor. Thus equality of the $c_J$ in magnitude can require quite different laser powers. This observation is particularly relevant to weak repumping lines.
+
+\begin{prop}\samepage
+For a complete triple with $j\geq1$ and free axes, 3 settings are necessary and sufficient for injectivity. They also attain the optimal value
+\[
+ \max(\lambda_{\min}(G))=\frac13\min_J(|c_J|^2) .
+\]
+The 3 settings can be taken to be the 3 pure spherical components with equal weights.
+\end{prop}
+\begin{proof}
+The domain has dimension $3(2j+1)$ and the range dimension $2j+1$. Stacking the 3 components gives $UC$ up to a row permutation, where $C=diag_J(c_J I_{2J+1})$. This gives the claimed value. For the upper bound, the Hilbert-Schmidt inner products of $B_{Jq}$ and $B_{Jq'}$ vanish for $q\ne q'$ by the selection rule. Their squared norms are all $(2J+1)/3$ by rotational invariance, or by summing the table. The mean diagonal entry of $G$ on $V_J$ is consequently $|c_J|^2/3$ for every design.
+\end{proof}
+
+For the $1\to0$ transition Berkeland and Boshier \cite{berkeland} already require 3 independent time dependences of the spherical components for polarization modulation at zero magnetic field. In the molecular setting Daniel et al. \cite{alcl} discuss rapid switching when the number of lower states is less than 3 times the number of upper states. Our complete triple is exactly at equality, $21=3\cdot7$ for gadolinium. With free axes the Clebsch-Gordan unitary makes the count sufficient and gives the optimal bound.
+
+A linear field parallel to the quantization axis is obtained by using a beam propagating perpendicular to that axis. With collinear light that third component is lost. If all colors share each polarization and their relative phases are kept fixed, every map is a combination of just the 2 pure transverse maps with the fixed phases. Together these 2 maps have rank $2(2j+1)$ by unitarity. A space of dimension at least $2j+1$ therefore stays dark throughout. In gadolinium this leaves 7 independent amplitudes for a fixed ground vector. With free ground evolution the persistent space can be smaller, as we will see in Section $10$.
+
+\section{Four settings on one axis}
+
+For a common axis write $+$ and $-$ for the 2 allowed helicities. A list of signs following a helicity multiplies the blocks in order $j-1,j,j+1$. All the components of a row act simultaneously. We first establish the upper bound without imposing any relation among the polarizations of the different colors.
+
+\begin{lem}\samepage
+Set
+\[
+ g_J(M)=\frac{1-P_{J0}(M)}2,\qquad h_J=\min_{|M|\leq J}(g_J(M)).
+\]
+For any collection of lower spaces and any collinear design one has $\lambda_{\min}(G)\leq\min_J(|c_J|^2h_J)$. This bound can be attained with $2r$ settings for $r$ colors, including repeated lower spins.
+\end{lem}
+\begin{proof}
+In a magnetic basis column the 2 helicities reach different rows. Their contributions to the diagonal therefore add with weights summing to one. Averaging the tests at $M$ and $-M$ gives exactly $|c_J|^2g_J(M)$ since $P_{J+}(M)=P_{J-}(-M)$. This proves the bound, also when the 2 tests coincide.
+
+Number the colors $a=0,\ldots,r-1$ and let $\zeta=\exp(2\pi i/r)$. For each pure helicity use all the patterns $\zeta^{sa}$, $s=0,\ldots,r-1$, with equal weights. Summation over $s$ cancels every product between distinct colors. Within a color the pure helicity gives orthogonal columns, so the resulting matrix is diagonal with entries $|c_J|^2g_J(M)$.
+\end{proof}
+
+For the complete triple we can save 2 settings. In fact there are 2 useful ways to do it. The first is convenient for a moving atom because all off-diagonal entries disappear.
+
+\begin{prop}\samepage
+For every complete triple, including half-integer $j\geq3/2$, the 4 equally weighted settings
+\[
+ q=\pm1,\qquad (1,\varepsilon,q),\qquad \varepsilon=\pm1 ,
+\]
+give the diagonal matrix with entries $|c_J|^2g_J(M)$. Thus they are optimal simultaneously for all choices of the strengths.
+\end{prop}
+\begin{proof}
+Averaging over $\varepsilon$ removes the middle color from every mixed product. Only equal magnetic indices can occur in the product of the 2 remaining blocks. At a common $M$ the product of their 2 Clebsch-Gordan coefficients is, up to a fixed phase,
+\[
+ \frac{\sqrt{(j^2-M^2)((j+1)^2-M^2)}}{2(2j+1)\sqrt{j(j+1)}}.
+\]
+It is the same at the 2 helicities. Indeed the outside coefficients have the same relative sign for $q=1$ and $q=-1$ in the usual real convention. The phase multiplier $q$ cancels these products in the sum. This leaves precisely the indicated diagonal.
+\end{proof}
+
+The second construction requires a phase change on only one color. Although its matrix generally has off-diagonal entries, a stronger block inequality holds. We will also use this inequality for systems with more colors.
+
+\begin{thm}\samepage
+For integer $j\geq1$ the minimum number of collinear settings giving injectivity is 4. The 4 settings with the 2 patterns $(1,1,1)$ and $(1,1,-1)$ at each helicity, all of weight $1/4$, satisfy
+\[
+ G\ \geq\ C^*\,diag\left(
+ \frac{j+1}{2(2j+1)}I_{2j-1},\
+ \frac{1}{2(j+1)}I_{2j+1},\
+ \frac{j}{2(2j+1)}I_{2j+3}
+ \right)C .
+\]
+The smallest entry on the right is the best possible smallest eigenvalue.
+\end{thm}
+\begin{proof}
+The columns with $M\equiv j\pmod 2$ number $j-1,j+1,j+1$ in the 3 spaces. They reach only the $j$ upper indices of opposite parity. Three settings give at most $3j$ rows for these $3j+1$ columns, whatever the transverse polarizations.
+
+For the construction remove $C$ by congruence. At fixed $|M|\leq j$ the squared entries in the $q=0$ row of $U$ are
+\[
+ a=\frac{j^2-M^2}{j(2j+1)},\qquad
+ b=\frac{M^2}{j(j+1)},\qquad
+ d=\frac{(j+1)^2-M^2}{(j+1)(2j+1)} .
+\]
+Write the row as $(w^*,v)$, with $|v|^2=d$, omitting any absent column. By unitarity the 2 remaining rows have Gram matrix equal to the identity minus the outer product of this row with itself. Reversing the last sign and averaging leaves
+\[
+ 2G=(I-ww^*)\oplus(1-d)
+\]
+in the unit strength coordinates. The last entry is at least $j/(2j+1)$. Subtracting $diag((j+1)/(2j+1),1/(j+1))$ from $I-ww^*$ gives diagonal entries
+\[
+ \frac{M^2}{j(2j+1)},\qquad
+ \frac{j^2-M^2}{j(j+1)} .
+\]
+Their product is $ab$, exactly the squared modulus of the off-diagonal entry. The difference is positive semidefinite. At $|M|=j$ the same conclusion follows from the surviving diagonal entry, and at $|M|=j+1$ the last column alone has transverse sum $1$. Restoring $C$ proves the inequality.
+
+The minima of $g_J$ on the 2 outside spaces occur at $M=0$, and on the middle space at $M=\pm j$. They are the 3 constants in the statement. The preceding upper bound proves optimality.
+\end{proof}
+
+For gadolinium the 10 columns of odd $M$ can only reach $m=-2,0,2$. The full answer for the 3 ultraviolet colors is
+\[
+ \boxed{\displaystyle
+ \max(\lambda_{\min}(G))=\min\left(
+ \frac{2|c_2|^2}{7},\frac{|c_3|^2}{8},\frac{3|c_4|^2}{14}
+ \right).}
+\]
+The following diagram gives the diagonal profile of the first construction at unit strengths. The stretched states on the middle color determine the minimum.
+\begin{center}
+\begin{tikzpicture}[x=1.28cm,y=5.5cm,font=\small]
+\foreach \y/\lab in {0/0,.125/{1/8},.25/{1/4},.375/{3/8},.5/{1/2}}{
+\draw[ink!17] (-4.2,\y) to (4.2,\y);
+\node[left] at (-4.2,\y) {$\lab$};}
+\foreach \m in {-4,...,4}{\node[below] at (\m,0) {$\m$};}
+\foreach \m in {-2,...,2}{\fill[sea] (\m,{(12+\m*\m)/42}) circle(2.5pt);}
+\foreach \m in {-3,...,3}{\fill[wine] (\m,{(12-\m*\m)/24}) circle(2.5pt);}
+\foreach \m in {-4,...,4}{\draw[ink,thick] (\m,{(12+\m*\m)/56}) circle(3.2pt);}
+\node at (0,-.116) {Magnetic index $M$};
+\node[right,sea] at (4.4,.4) {$J=2$};
+\node[right,wine] at (4.4,.28) {$J=3$};
+\node[right,ink] at (4.4,.16) {$J=4$};
+\end{tikzpicture}
+\end{center}
+The common zero space can also be removed with the 2 patterns $(1,1,1),(1,-1,1)$ at $+$ and $(1,1,1),(1,1,-1)$ at $-$. Subtracting the rows isolates $J=3$ and $J=4$ for $|M|\leq2$, leaving $J=2$ alone. At $|M|=3$ the allowed helicity separates the 2 surviving columns, and at $|M|=4$ only one survives. The advantage of the 2 designs proved above is the sharp quantitative bound.
+
+\section{The infrared and visible branches}
+
+We start with 2 partial lists from Section $2$, the ultraviolet triplet with the $1347.896$ nm line and the 6 entries in the blue rate table. At the end of the section we include the additional visible lines and examine longer lists. We assume that the laser on each extra line drives the reverse transition coherently to the same upper level, with independent phase control. A short-lived intermediate level could instead return by a cascade. The present results apply when it is included as a driven lower space.
+
+We shall use the following elementary observation several times. With pure helicities the pair $V_{j-1}\oplus V_j$ can be read from its 2 outputs. Indeed at $|M|\leq j-1$ the determinant of the 2 transverse rows on these columns is, up to a phase, the complementary entry $\langle jM,10\mid j+1,M\rangle$ of the unitary matrix at $M$. Its squared modulus is $P_{j+1,0}(M)>0$. At $|M|=j$ the surviving middle column has nonzero transverse coupling. Quantitatively the mean of these 2 maps in the Gram calculation satisfies the first 2 block bounds of Section $5$.
+
+\begin{thm}\samepage
+For $V_{j-1}\oplus V_j\oplus 2V_{j+1}\to V_j$ and integer $j\geq2$, exactly 5 collinear settings are needed for injectivity. If each setting is required to have one pure helicity common to all colors, exactly 6 are needed.
+\end{thm}
+\begin{proof}
+The domain has dimension $4(2j+1)+2$, so 5 are necessary. We can remove the nonzero strengths by column scaling. The following table gives 5 settings, with the wavelengths of the $j=3$ example in nm. The linear field in the last row is the normalized sum of the 2 helicities.
+\[
+\begin{array}{c|rrrr}
+  &368.413&371.357&375.794&1347.896\\ \hline
+  + & + & + & + & +\\
+  + & + & + & + & -\\
+  - & + & + & + & +\\
+  - & + & + & - & +\\
+  \text{linear} & + & + & - & -
+\end{array}
+\]
+Consider a vector killed by the first 4 maps. Subtract the first pair and the second pair. At $|M|\leq j-1$ this kills both last amplitudes, leaving the first 2 to vanish by the observation above. At $M=j+1$ the first pair separates the 2 copies and at $M=-j-1$ the second pair does so.
+
+At $M=j$ only the positive helicity acts. The fourth amplitude vanishes and the middle and third amplitudes satisfy one relation with nonzero coefficients. At $M=-j$ the third amplitude vanishes, leaving the middle and fourth similarly related. The last row changes the relative sign in both relations. Its 2 tests occur at $m=j-1$ and $m=1-j$, which are different. This proves injectivity.
+
+For pure common helicities the 3 columns at $M=j$ require at least 3 positive settings and those at $M=-j$ require at least 3 negative ones. To achieve this take $\omega=\exp(2\pi i/3)$ and use the patterns $(1,1,\omega^r,\omega^{2r})$, $r=0,1,2$, at both helicities. The 3 Fourier sums separate the first pair and the 2 single copies. This proves the last assertion.
+\end{proof}
+
+For $j=1$ the 6 columns at $M=\pm1$ all reach $m=0$. Thus 6 settings are necessary even with general transverse polarizations. The same 6 Fourier settings work. Their Gram matrix at equal weights consists of the paired block and 2 separate diagonal blocks, so they attain the optimum of Section $5$ for every integer $j\ge1$ and all strengths. We next show why the saving of one setting in the first part of the theorem has a price for gadolinium.
+
+\begin{thm}\samepage
+For $V_2\oplus V_3\oplus2V_4\to V_3$ at unit strengths the optimal value $1/8$ requires 6 settings, even if each color can choose its own transverse polarization. The corresponding minimum is also 6 for $j=2$ at its optimum $1/6$.
+\end{thm}
+\begin{proof}
+The Fourier construction gives sufficiency. Write $t=1/[2(j+1)]$ and suppose 5 settings give $G\geq tI$. Stack the maps with factors $\sqrt{p_s}$. For the middle color write $y_q\in\mathbb C^5$ for the column of weighted field coefficients at helicity $q$, and for the 2 last colors let $Z_q\colon\mathbb C^2\to\mathbb C^5$ consist of the corresponding 2 columns.
+
+The 2 stretched middle columns have mean squared norm $t$ when averaged together. Both must attain $t$ separately. Since $G-tI$ is positive semidefinite, their off-diagonal entries in $G$ are all zero. The column $M=j$ has just one output $m=j-1$. Testing against the middle column $M=j-2$ gives $y_+\perp y_-$. Testing against the last 2 colors at $M=j,j-2$ gives $y_+\perp ran(Z_\pm)$. Reflection gives the same orthogonality for $y_-$. Both $y$ vectors are nonzero.
+
+On the other hand $Z_q^*Z_q\geq tI$ by testing the 2 copies at $M=q(j+1)$. Thus their 2 ranges have dimension 2 each in a common space of dimension 3. Choose unit vectors $u,v$ such that $Z_+u$ and $Z_-v$ are parallel. Write
+\[
+ a=\|Z_+u\|^2,\quad b=\|Z_-v\|^2,\quad
+ A=\|Z_-u\|^2,\quad B=\|Z_+v\|^2,\quad r=b/a .
+\]
+By reflection we may assume $r\geq1$. The sum of the traces of $Z_q^*Z_q$ is $2$, since each physical color has unit polarization in every row. Each matrix has its smaller eigenvalue at least $t$, whence $A+B\leq 2-2t$.
+
+Take $j=3$. Put amplitudes proportional to $u$ at $M=1$ and $v$ at $M=-1$ in the 2-copy space. Choose squared moduli $r,1$ and relative phase canceling the output at $m=0$. The 2 remaining squared Clebsch-Gordan coefficients are both $3/28$. Consequently
+\[
+ \frac{3}{28}(rA+B)\geq\frac{1+r}{8}.
+\]
+Next put $u$ at $M=3$ and $v$ at $M=1$. The coefficients squared for the common output $m=2$ are $3/4$ and $3/28$. With squared moduli $r/7,1$ we can cancel this output, leaving only $m=0$. This gives
+\[
+ \frac5{14}B\geq\frac{1+r/7}{8},\qquad B\geq\frac{7+r}{20}.
+\]
+But then
+\[
+ rA+B\leq\frac{7r}{4}-\frac{(r-1)(7+r)}{20}<\frac{7(1+r)}6 ,
+\]
+where the strict inequality follows from $3r^2-17r+49>0$. This contradicts the first test.
+
+For $j=2$ the same first test gives $(rA+B)/15\geq(1+r)/6$. Already $rA+B\leq r(2-2t)=5r/3$ makes this impossible.
+\end{proof}
+
+The obstruction has a rather precise range. We give the other half of the calculation, since it indicates a peculiarity of the actual angular momentum of gadolinium.
+
+\begin{thm}\samepage
+For all integers $j\geq4$ the space $V_{j-1}\oplus V_j\oplus2V_{j+1}$ at unit strengths admits 5 collinear settings attaining $1/[2(j+1)]$. Thus the minimum for optimality drops from 6 to 5 at $j=4$.
+\end{thm}
+\begin{proof}
+Let $f_k$ be the unit Fourier vector with entries $5^{-1/2}\exp(2\pi i sk/5)$, $s=0,\ldots,4$. Give each of the first 2 colors the pair of weighted helicity columns $(f_2,f_3)/\sqrt2$. For the last 2 use auxiliary pairs
+\[
+ U=(f_0,2f_1)/\sqrt5,\qquad V=(2f_4,-f_0)/\sqrt5 .
+\]
+The physical pairs are $(U+V)/\sqrt2$ and $(U-V)/\sqrt2$. In each row the cross terms cancel because $f_4=\overline{f_1}$ and $f_0$ is real. The squared row norm of each physical pair is $1/5$, as required with equal weights.
+
+Fourier orthogonality separates the first 2 colors as a pair with the bound of Section $5$. In the last 2 copies make the unitary change back to $U,V$. Only their shared Fourier coordinate $0$ can give a mixed entry. This pairs $U$ at $M=m+1$ with $V$ at $M=m-1$ for $-j\leq m\leq j$.
+
+Put $t=1/[2(j+1)]$. On each such pair multiply $G-tI$ by $10(j+1)(2j+1)$. Direct substitution in the coefficient table gives diagonal entries
+\[
+ d+5m^2\pm(7-6j)m,\qquad d=5j^2-11j-3,
+\]
+and squared off-diagonal modulus $((j+1)^2-m^2)((j+2)^2-m^2)$. The trace is positive and the determinant is
+\[
+ d^2-(j+1)^2(j+2)^2+(16j^2-20j-74)m^2+24m^4 .
+\]
+This is positive for $j\geq4$, since $d-(j+1)(j+2)=4j^2-14j-5>0$ there. The unpaired columns are $U$ at $M=-j-1,-j$ and the reflected $V$ columns. Their scaled diagonal differences are given by the same formula for $U$ with $m=M-1<0$ and the plus sign, hence are positive. The stretched middle columns give the upper bound.
+\end{proof}
+
+There is a simpler variant if all colors must have the same polarization. Put $\nu=\exp(2\pi i/5)$, take $(1,\nu^s)/\sqrt2$ with phases $(\nu^{2s},\nu^{2s},1,\nu^{-s})$ and equal weights for $s=0,\ldots,4$. In the last 2 copies the same pairs occur. On multiplying $G-tI$ by $4(j+1)(2j+1)$ the 2 diagonal entries become $2[j(j-1)+m^2\pm2m]$ and the squared off-diagonal modulus is unchanged. The determinant is
+\[
+ 3m^4+(10j^2-2j-11)m^2+4j^2(j-1)^2-(j+1)^2(j+2)^2 .
+\]
+The minimum occurs at $m=0$ for $j\ge2$ and is positive for $j\geq6$. The unpaired columns have diagonal $g_{j+1}(M)>t$ in this range. Thus 5 settings with a common polarization suffice from $j=6$ onward. The failure of this construction at $4,5$ will lead us to a different choice of weights in Section $7$.
+
+We turn to the blue upper level. Order the 6 lines of Section $2$ by the pairs $(1,3),(2,5),(4,6)$. Their spins in this order are $(6,7),(6,7),(6,6)$. The last pair involves 2 different electronic levels of the same spin.
+
+\begin{thm}\samepage
+The 6-color system $4V_6\oplus2V_7\to V_7$ needs exactly 6 collinear settings for injectivity. At unit strengths 6 also attain the optimal smallest eigenvalue $1/16$.
+\end{thm}
+\begin{proof}
+Each setting has $15$ rows against $82$ columns, so at least 6 are necessary. For an injective design using signs alone take at each $q=\pm1$ the patterns
+\[
+ (x,x,y,y,z,qz),\qquad (x,y,z)=(1,1,1),(1,-1,1),(1,1,-1).
+\]
+The matrix of these triples is invertible. Hence we read each pair separately. The first 2 pairs are separated as above. In the last pair each helicity alone is injective on a single $V_6$, so we read the sum and difference separately.
+
+For optimality let $X=(1,1)/\sqrt2$ and $Y=(1,-1)/\sqrt2$ in helicity coordinates. These are linear polarizations up to overall phase. Use the same patterns with the last sign positive for $X$ and negative for $Y$, and now take
+\[
+ (x,y,z)=(1,\omega^r,\omega^{2r}),\qquad r=0,1,2,
+\]
+where $\omega=\exp(2\pi i/3)$. Give the 6 settings equal weights. The Fourier sum separates the 3 pairs. The first 2 see the transverse mean, bounded below on their 2 blocks by $4/15$ and $1/16$, respectively. In symmetric and antisymmetric coordinates the last pair sees just $B_X^*B_X$ and $B_Y^*B_Y$ on the 2 copies of $V_6$. The factor $2$ from adding equal amplitudes cancels the weight $1/2$.
+
+By rotation each linear field has the singular values of a $q=0$ field. The minimum squared singular value on $V_6$ is therefore $(7^2-6^2)/(7\cdot15)=13/105>1/16$. The stretched $V_7$ tests give the matching upper bound.
+\end{proof}
+
+These are results for the specified lists of colors. In particular a sixth laser in the blue experiment would address a very weak infrared transition. The decision to drive it depends on its strength, the available power and the probability of prompt return without that laser.
+
+How much do these counts change if we drive more of the branches in Section $2$? A single construction answers the injectivity question for both upper levels of gadolinium. In particular a new spin $8$ in the blue system presents no difficulty.
+
+Consider for instance the ultraviolet triplet with the infrared repumper and the $481.618$ and $485.648$ nm lines. We now have 2 copies of each of $V_2,V_3,V_4$. With 6 settings we get $42$ rows for $42$ columns. But the $20$ columns of odd magnetic index can use only $3$ rows per setting, hence $18$ in all. The remaining $22$ columns have $24$ rows at their disposal. Thus even a square matrix leaves at least 2 independent dark states here. Can we choose 7 settings with no common dark state?
+
+\begin{thm}\samepage
+Let $j$ be an odd positive integer and consider
+\[
+ aV_{j-1}\oplus bV_j\oplus cV_{j+1}\longrightarrow V_j
+\]
+with a separate color of nonzero strength for each copy. Put $n=a+b+c>0$ and suppose $a<b+c+j$. With independent transverse polarizations the minimum number of settings for injectivity is
+\[
+ N=n+\left\lceil\frac{b+c-a}{j}\right\rceil .
+\]
+They can all have weight $1/N$.
+\end{thm}
+\begin{proof}
+Count the columns of odd magnetic index. There are $(j-1)a+(j+1)(b+c)$, all reaching even upper indices, of which there are $j$. Division by $j$ gives the lower bound.
+
+Use the $N$ orthonormal Fourier columns of length $N$. A color is specified by its pair of weighted columns for $+,-$. We use disjoint sets of Fourier columns for different groups of colors. This separates their outputs. The strengths can be removed by column scaling.
+
+Pair as many copies of $V_{j-1}$ as possible with copies of $V_j$ or $V_{j+1}$. Give each pair 2 Fourier columns $f,g$. Use $(f,g)/\sqrt2$ on both colors in the first case, and $(f,g)/\sqrt2,(f,-g)/\sqrt2$ in the second. The first pair was treated at the beginning of this section. The second has diagonal Gram matrix by the cancellation of the outside product in Section $5$. If there are copies of $V_{j-1}$ left, give each a fresh column $f$ and use $(f,0)$. A single helicity is injective there. In this case $N=n$ by the hypothesis.
+
+Otherwise $b+c-a$ copies are left, of spins $j,j+1$. Divide them into groups of $j$, with a possibly smaller last group. For a group of size $l\leq j$ take $l+1$ new Fourier columns $f_0,\ldots,f_l$. On color $i=1,\ldots,l$ use
+\[
+ (f_{i-1},f_i)/\sqrt2 .
+\]
+All fields in the construction have squared row norm $1/N$ on each color, as required.
+
+Here is why this last group is injective. For a null vector the first Fourier coordinate gives $B_{J_1,+}x_1=0$. Thus $x_1$ is supported at the bottom of the magnetic range, at indices at most $-j$. Each subsequent equation
+\[
+ B_{J_i,+}x_i=-B_{J_{i-1},-}x_{i-1}
+\]
+raises the upper bound on the support by at most 2. Indeed the positive helicity vanishes only at the bottom indices, and the 2 input indices for a common output differ by 2. Thus $x_l$ is supported at indices at most $-j+2(l-1)\leq j-2$. But the final equation $B_{J_l,-}x_l=0$ requires indices at least $j$. Hence $x_l=0$. Working backwards gives zero on every copy. The number of Fourier columns used is $2a+(b+c-a)+\lceil(b+c-a)/j\rceil$, as claimed.
+\end{proof}
+
+We give the counts for a few choices of the optical lines. In the second row for each upper level we add only the visible lines classified by Russell \cite{russell} which we identified above. The last row for each uses all the candidates in the level count, as a mathematical test.
+\begin{center}
+\begin{tabular}{@{}clcrrr@{}}
+\toprule
+$j$ & Lower levels & $(a,b,c)$ & Colors & Dimension & Settings\\
+\midrule
+$3$ & Triplet and infrared & $(1,1,2)$ & $4$ & $30$ & $5$\\
+$3$ & Add $481.618,485.648$ nm & $(2,2,2)$ & $6$ & $42$ & $7$\\
+$3$ & All candidates & $(13,15,17)$ & $45$ & $323$ & $52$\\
+\midrule
+$7$ & Rate table & $(4,2,0)$ & $6$ & $82$ & $6$\\
+$7$ & Add $592.328$ nm & $(4,2,1)$ & $7$ & $99$ & $7$\\
+$7$ & All candidates & $(10,6,3)$ & $19$ & $271$ & $19$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each of the blue lists these counts also suffice for optimality at unit strengths. Pair each $V_7$ and each $V_8$ with a different $V_6$. For a single remaining $V_6$ use $(f,f)/\sqrt2$ to obtain the linear polarization bound $13/105$. The paired bounds of Section $5$ give at least $1/16$, with equality on a stretched middle state. In the ultraviolet rows the table counts settings for injectivity alone. In particular the first row still needs 6 for optimality at unit strengths.
+
+\section{Five settings with four colors}
+
+There are 2 restrictions one might want to impose in the 4-color problem. A single optical element might determine the polarization for all colors in a given setting. Also, the available powers need not give equal dipole strengths. We treat the first restriction at unit strengths and then return to $j=3$ with 4 arbitrary strengths.
+
+For the common polarization problem the 5 Fourier settings of Section $6$ fail at $j=4,5$. We can close this gap by allowing unequal weights. In fact one choice of angles and weights works for every $j$ in the desired range.
+
+\begin{thm}\samepage
+For $V_{j-1}\oplus V_j\oplus2V_{j+1}\to V_j$ with unit strengths and a common transverse polarization in each setting, the minimum number of settings attaining the optimal smallest eigenvalue is
+\[
+ \begin{cases}
+ 6 & (j=1,2,3),\\
+ 5 & (j\geq4)
+ \end{cases}
+\]
+for integer $j\geq1$. Each color may have its own phase.
+\end{thm}
+\begin{proof}
+By Section $6$ it remains to construct 5 settings for $j\geq4$. Number them by $s=0,\pm1,\pm2$. Set $\theta_0=0$, $\theta_{-s}=-\theta_s$, and take the 2 positive angles in $(0,\pi/2)$ from the following table. Each weight applies to a single setting.
+\[
+ \begin{array}{c|ccc}
+ |s|&0&1&2\\ \hline
+ \cos(\theta_s)&1&(\sqrt{10}+2)/6&(\sqrt{10}-2)/6\\
+ p_s&2/9&(35-\sqrt{10})/180&(35+\sqrt{10})/180
+ \end{array}
+\]
+With $z_s=(-1)^s e^{i\theta_s}$ use the common polarization and the 4 phases
+\[
+ u_s=(\cos(\theta_s),i\sin(\theta_s)),\qquad (1,1,z_s,\bar z_s).
+\]
+The 2 entries of $u_s$ are in the helicity basis. Pairing $s$ with $-s$ and expanding the cosines of the multiple angles gives
+\[
+ \sum_s p_s z_s^k=
+ \begin{cases}
+ 1 & k=0,\\
+ 0 & k=1,2,3,\\
+ 1/3 & k=4 .
+ \end{cases}
+\]
+For example, the sums with $k$ odd are the weighted differences of the 2 pairs of cosines, plus $2/9$. The zero moments separate the first 2 colors from the last 2.
+
+More explicitly, let $Y_a$ be the $5$ by $2$ matrix with row $\sqrt{p_s}u_s$ multiplied by the phase of color $a$. We have $Y_1=Y_2$, $2Y_a^*Y_a=I$ for all $a$, and
+\[
+ Y_1^*Y_3=Y_1^*Y_4=0,\qquad
+ 2Y_3^*Y_4=\frac13\begin{pmatrix}2&1\\-1&-2\end{pmatrix}.
+\]
+Indeed the products of the entries of $u_s$ and their conjugates involve only $1,z_s^2,\bar z_s^2$. The first 2 blocks therefore have the paired bound of Section $5$. It remains to check the last 2 at $t=1/[2(j+1)]$.
+
+Write $K(M)=(j+M)(j+1+M)$. By the coefficient table in Section $4$, multiplying the restriction of $G-tI$ to the last 2 copies by $12(j+1)(2j+1)$ gives
+\[
+ \begin{pmatrix}D&X\\X^t&D\end{pmatrix},
+ \qquad D_{MM}=6(j^2-j-1+M^2),
+\]
+where $D$ is diagonal. The only possible nonzero entries of $X$ are
+\[
+ X_{MM}=4(2j+1)M,\qquad
+ X_{M,M-2}=-X_{M-2,M}=\sqrt{K(M)K(2-M)}.
+\]
+We use the off-diagonal formula when both indices are present. For instance the mixed entry comes from the common upper coordinate $m=M-1$ and the 2 different helicities.
+
+On each of the 2 parity classes write $M=M_0+2n$, starting at $M_0=-j-1$ or $-j$. Multiply the second copy by the diagonal matrix $S$ of entries $(-1)^n$. Now $XS$ is symmetric. Taking sums and differences of the copies leaves the 2 tridiagonal matrices $D\pm XS$.
+
+For $j=4,5$ we give the full rational test. In each chain start with the first diagonal entry and form successive pivots
+\[
+ r_n=6(j^2-j-1+M^2)\pm4(-1)^n(2j+1)M
+ -\frac{K(M)K(2-M)}{r_{n-1}},
+\]
+omitting the last term at $n=0$. The integer parts of the smallest pivots in the 4 chains are
+\[
+ \begin{array}{c|rrrr}
+ (M_0,\text{sign})&(-j-1,+)&(-j-1,-)&(-j,+)&(-j,-)\\ \hline
+ j=4&8&4&3&13\\
+ j=5&28&33&41&26
+ \end{array}
+\]
+by substitution. Positivity of every pivot proves the claim in these cases.
+
+For completeness the same fields work at every higher spin. Put
+\[
+ d_s(M)=6(j^2-j-1+M^2)+4s(2j+1)M,\qquad s=\pm1 .
+\]
+These diagonals are positive for $j\geq6$, by completing the square. For neighbors $m+1,m-1$ expand
+\[
+ d_s(m+1)d_{-s}(m-1)-4K(m+1)K(1-m).
+\]
+For $s=-1$ this gives
+\[
+ 32m^4+(16j^2-16j-92)m^2+32j(j^3-6j^2+3j+2)>0 .
+\]
+For $s=1$ the result is
+\[
+ 32m^4+(16j^2-208j-188)m^2+32(j^4-j)
+ \geq 32m^4-860m^2+41280>0 ,
+\]
+using $(j-6)(j-7)\geq0$. On rescaling each diagonal to $1$, every neighboring entry thus has modulus less than $1/2$. Strict diagonal dominance proves positivity and finishes the proof.
+\end{proof}
+
+We now specialize to the angular momenta of the ultraviolet and infrared lines. Denote the 4 squared strengths, in order of increasing wavelength, by $a,b,c,d>0$. By Sections $5$ and $6$ the optimal value is
+\[
+ t=\min\left(\frac{2a}{7},\frac b8,\frac{3c}{14},\frac{3d}{14}\right).
+\]
+When can we save the sixth setting? From here on we allow independent polarizations. We first give a construction that does not require the minimum to occur on any particular color.
+
+\begin{prop}\samepage
+Five settings attain the optimum whenever
+\[
+ t\leq\frac{33}{364}\min(c,d).
+\]
+In this range they can be given equal weights.
+\end{prop}
+\begin{proof}
+Use the unit Fourier columns $f_k$ of Section $6$. Give each of the first 2 colors the weighted pair $(f_2,f_3)/\sqrt2$. For the last 2 take $(U+V)/\sqrt2$ and $(U-V)/\sqrt2$, where
+\[
+ U=(\sqrt p f_0,\sqrt{1-p}f_1),\qquad
+ V=(\sqrt{1-p}f_4,-\sqrt p f_0),\qquad p=2/13.
+\]
+Each physical row again has squared norm $1/5$ on each color. We first compute the last 2 blocks at unit strengths, before scaling the physical colors. Only the shared coordinate $0$ creates mixed entries in the $U,V$ basis.
+
+Set $K(M)=(3+M)(4+M)$. Multiply the last 2 blocks by $56$ and subtract $6(1-p)I$. For the pair $U$ at $M=m+1$ and $V$ at $M=m-1$ the 2 diagonal entries are $d(m),d(-m)$ with
+\[
+ d(m)=pK(m+1)+(1-p)K(-m-1)-6(1-p).
+\]
+The squared off-diagonal modulus is $p^2K(m+1)K(1-m)$. The determinants in order $|m|=0,1,2,3$ are
+\[
+ 0,\quad 12(1-p)(13p-2),\quad 12(1-p)(53p-7),\quad 36(1-p)(41p-4).
+\]
+The choice $p=2/13$ makes the second determinant vanish, leaving the last 2 positive. The diagonal entries, including the unpaired ends, are positive by substitution. The minimum before scaling is therefore $6(1-p)/56=33/364$. Restoring the physical strengths by congruence gives the bound $(33/364)\min(c,d)$ on these copies. Fourier orthogonality leaves the first 2 colors separate from them, with the paired bound of Section $5$.
+\end{proof}
+
+The converse is more delicate because the weighted columns need not be orthogonal. Suppose that $t=b/8$ and that 5 settings attain it. The 2 stretched middle states saturate the bound. The argument of Section $6$ puts both spin $4$ colors in the same 3-dimensional complement of the 2 middle helicity vectors. We will need the best possible estimate in that complement.
+
+For the 2 copies write $X,Y\colon\mathbb C^2\to\mathbb C^3$ for the weighted columns at the positive and negative helicities, respectively, including the strengths. The output at each upper index belongs to the same 3-dimensional space. Let $G_4$ be the Gram matrix on $2V_4$.
+
+\begin{thm}\samepage
+For arbitrary $X,Y$ as above, put $W=X^*X+Y^*Y$. Then
+\[
+ \lambda_{\min}(G_4)\leq\frac{33}{728}Tr(W).
+\]
+In particular the bound is independent of the angle between the 2 color columns.
+\end{thm}
+\begin{proof}
+Multiply the dipole map by $\sqrt{56}$. In the real convention its output at $m$ on copy amplitudes $v_M\in\mathbb C^2$ is
+\[
+ \sqrt{(4+m)(5+m)}\,Xv_{m+1}
+ +\sqrt{(4-m)(5-m)}\,Yv_{m-1},\qquad -3\leq m\leq3 .
+\]
+By scaling, it suffices to show that $56G_4\geq\mu I$ with $\mu=66/13$ implies $Tr(W)\geq2$. Suppose instead that $Tr(W)<2$, and write $D=56G_4-\mu I$.
+
+Testing at $M=0$ gives $W\geq(\mu/12)I$. Testing at $M=4,-4$ shows that both $X,Y$ are injective. Their ranges meet in at least one dimension. Choose $u,v$ with $Xu=Yv=z\ne0$. They are independent, since otherwise on a fixed linear combination of the copies the dipole map would take $V_4$ into a single $V_3$. By common scaling and reflection we can arrange that
+\[
+ R=S^*S=\begin{pmatrix}1+x&r\\ \bar r&1-x\end{pmatrix},
+ \qquad S=(u\ \ v),\qquad 0\leq x<1 .
+\]
+Put
+\[
+ a=\|z\|^2,\quad d=\|Yu\|^2,\quad c=\|Xv\|^2,\quad
+ y=(d-c)/2,\quad F=u^*Wv,\quad \varepsilon=2a+c+d-2.
+\]
+We have $\varepsilon<15/13$ because $W<(2-\mu/12)I$ and $Tr(R)=2$. Now
+\[
+ Tr(W)=Tr\left(R^{-1}\begin{pmatrix}a+d&F\\ \bar F&a+c\end{pmatrix}\right)<2
+\]
+gives, by multiplying by the positive determinant of $R$,
+\[
+ \varepsilon<2x(y-x)+2Re(\bar rF)-2|r|^2
+ \leq 2x(y-x)+\frac{|F|^2}{2}.
+\]
+We bound the 2 terms on the right separately.
+
+Let $T$ have entries $u,-v$ at $M=1,-1$, with the other entries zero. The output at $m=0$ cancels. Thus
+\[
+ \delta=T^*DT=6(c+d)-2\mu\geq0,\qquad
+ a=\frac2{13}+\frac{\varepsilon}2-\frac{\delta}{12},\qquad
+ \frac{d+c}{2}=\frac{11}{13}+\frac{\delta}{12} .
+\]
+For real $k$ use entries $ku,-v$ at $M=2,0$. The quadratic form of $D$ gives
+\[
+ \delta_+(k)=(30k^2+12-2\sqrt{360}\,k)a+2k^2d+12c
+ -\mu\big(k^2(1+x)+1-x\big)\geq0 .
+\]
+The reflected test, with entries $u,-kv$ at $M=0,-2$, gives $\delta_-(k)$ by interchanging $c,d$ and changing $x$ to $-x$. At $k=3\sqrt{10}/4$ these inequalities give
+\[
+ \frac{363}{4}\varepsilon-\frac{45}{4}\delta
+ \geq\left|\frac32 y+\frac{37}{4}\mu x\right|.
+\]
+It follows that $\varepsilon\geq0$ and $\delta\leq121\varepsilon/15$.
+
+We claim that $2x(y-x)\leq4\varepsilon/5$. We may take $y>0$, so the last test gives
+\[
+ x\leq2\varepsilon,\qquad
+ \delta\leq\frac{121}{15}\varepsilon-\frac{37\mu}{45}x .
+\]
+At $k=2\sqrt{10}/5$ the inequality $\delta_+(k)\geq0$ now gives
+\[
+ y\leq\frac{49}{286}+\frac{15}{22}\varepsilon
+ +\frac{\delta}{33}-\frac9{26}x
+ \leq\frac15+\varepsilon-\frac25 x .
+\]
+For $\varepsilon\leq1/23$, the quadratic $2x(1/5+\varepsilon-7x/5)$ increases on $[0,2\varepsilon]$ and its right endpoint gives the claim. For $1/23\leq\varepsilon\leq15/13$ its unrestricted maximum is $5(1/5+\varepsilon)^2/14$. This is at most $4\varepsilon/5$ by convexity of the difference and evaluation at the 2 endpoints.
+
+Finally let $T_+$ have $u$ at $M=3$ alone and $T_-$ have $v$ at $M=-3$ alone. The values of the form on these vectors are $42a-\mu(1\pm x)$. They are orthogonal for the form of $D$, and
+\[
+ |T_+^*DT|=\sqrt{252}\,|z^*Yu|,\qquad
+ |T_-^*DT|=\sqrt{252}\,|z^*Xv| .
+\]
+Since $F=z^*Xv+(Yu)^*z$, adding $T_+,T_-$ with suitable phases and applying Cauchy-Schwarz for $D$ gives $252|F|^2\leq(84a-2\mu)\delta$. Consequently
+\[
+ \frac{|F|^2}{2}\leq
+ \delta\left(\frac1{182}+\frac{\varepsilon}{12}-\frac{\delta}{72}\right)
+ \leq\frac{121}{2730}\varepsilon+\frac{\varepsilon^2}{8}
+ \leq\frac{\varepsilon}{5}.
+\]
+Together the 2 bounds contradict the strict inequality for $\varepsilon$.
+\end{proof}
+
+There is another obstruction when both spin $4$ colors are limiting. It holds no matter how strong the middle color is.
+
+\begin{thm}\samepage
+Suppose the 2 spin $4$ colors have the same squared strength $x>0$. With 5 settings on the system $V_2\oplus V_3\oplus2V_4\to V_3$ we have
+\[
+ \lambda_{\min}(G)<3x/14
+\]
+for all choices of the other strengths.
+\end{thm}
+\begin{proof}
+Divide the whole map by $\sqrt x$ and omit $V_2$. Suppose the resulting Gram matrix is at least $(3/14)I$. Write $X,Y\colon\mathbb C^2\to\mathbb C^5$ for the weighted helicity columns on the 2 copies, and $p,q\in\mathbb C^5$ for those on $V_3$. Use positive coefficients for both spin $4$ helicities and opposite signs for the middle helicities, positive for $+$.
+
+Both spin $4$ columns at $M=0$ attain the lower bound. Their off-diagonal entries in the Gram matrix therefore vanish. Testing against both copies at $M=0,\pm2$, then against the middle color at these indices, gives
+\[
+ X^*X+Y^*Y=I,\quad X^*Y=0,\qquad
+ X^*q=Y^*p=0,\quad X^*p=Y^*q .
+\]
+The 2 copies at $M=\pm4$ show that $X,Y$ are injective. By a common unitary change of copy coordinates, take their columns to be $\sqrt{h_i}e_i,\sqrt{1-h_i}f_i$ for $i=1,2$ with the 4 vectors orthonormal. The spin $4$ diagonal bounds at $M=\pm1$ read $6+14h_i\geq12$ and $6+14(1-h_i)\geq12$, so $3/7\leq h_i\leq4/7$. Complete the 4 vectors by a fifth unit vector $g$. Then
+\[
+ p=\alpha g+\sum_i \frac{s_i}{\sqrt{h_i}}e_i,\qquad
+ q=\beta g+\sum_i \frac{s_i}{\sqrt{1-h_i}}f_i
+\]
+for the same $s_i$ in the 2 sums.
+
+Take a unit middle vector $w$ supported on $M=\pm1,\pm3$ with zero output along $g$. Such a vector exists by dimension. In fact
+\[
+ |w_3|^2+|w_{-3}|^2\geq\frac53\big(|w_1|^2+|w_{-1}|^2\big)
+\]
+can be imposed. For $\alpha\beta\ne0$, writing $r=|\beta/\alpha|^2$, the 3 zero output equations at $m=2,0,-2$ give
+\[
+ |w_3|^2=\tfrac53r|w_1|^2,\quad |w_1|^2=r|w_{-1}|^2,\quad
+ |w_{-3}|^2=\tfrac53r^{-1}|w_{-1}|^2.
+\]
+Use $r^2+r^{-1}\geq r+1$. If either coefficient vanishes, use the stretched state killed by the remaining helicity.
+
+We add spin $4$ amplitudes to this $w$ and subtract $3/14$ times the squared input norm from the squared output norm. Keep the middle penalty $-3/14$ aside. Orthogonality of the $e_i,f_i$ separates the remaining expression by $i$ and $M$. For a fixed $i$ put $h=h_i$. At $M=1,3$ give the corresponding copy a spin $4$ amplitude $\sqrt{56}\,s_i w_M z$ with real $z$. The contribution divided by $|s_iw_M|^2$, or equivalently its coefficient when this factor vanishes, is respectively
+\[
+ \frac{1}{2h}+\frac{5}{12(1-h)}+2\sqrt{5/2}\,z+(14h-6)z^2,
+ \qquad
+ \frac1{4h}+\sqrt{42}\,z+(42h-12)z^2 .
+\]
+For negative $M$ replace $h$ by $1-h$ and reverse the sign of $z$.
+
+In the first expression take $z=-\sqrt{5/2}/2$. Since $14h-6\leq2$ and the constant term is convex with maximum $91/48$ at an endpoint, the result is at most $31/48$. In the second expression minimize over $z$ to obtain
+\[
+ -\frac{3}{h(42h-12)}\leq-\frac7{16}.
+\]
+Thus for each $i$ the sum of the contributions is at most
+\[
+ |s_i|^2\left(\frac{31}{48}(|w_1|^2+|w_{-1}|^2)
+ -\frac7{16}(|w_3|^2+|w_{-3}|^2)\right)\leq0 .
+\]
+Including the middle penalty gives a strictly negative value, a contradiction.
+\end{proof}
+
+We can now read off an exact threshold, in particular when the first 2 colors have equal strengths and the 2 spin $4$ colors are varied together.
+
+\begin{cor}\samepage
+Suppose $a\geq7b/16$ and $c=d=x>0$. The smallest number of settings attaining the optimum is
+\[
+ \begin{cases}
+ 5 & x\geq91b/66,\\
+ 6 & 0<x<91b/66 .
+ \end{cases}
+\]
+The threshold is a ratio of squared dipole strengths.
+\end{cor}
+\begin{proof}
+If $t=3x/14$, the preceding obstruction applies. Otherwise $t=b/8$ and the middle color forces the 2 final colors into 3 dimensions. The trace bound gives $b/8\leq33(2x)/728$, or $x\geq91b/66$. Conversely at and above this threshold the construction with $p=2/13$ works. Dimension requires 5 and the Fourier construction always gives 6.
+\end{proof}
+
+For $t=b/8$ with $c,d$ unequal, $(c+d)/2\geq91b/66$ is necessary and $\min(c,d)\geq91b/66$ is sufficient. We can also characterize feasibility by a smaller matrix test. The point that needs verification is that an abstract matrix of scalar products can actually be implemented by 5 fields of the prescribed strengths.
+
+\begin{prop}\samepage
+Suppose $t=b/8$. Five settings attain $t$ if and only if there are 2 matrices $X,Y\colon\mathbb C^2\to\mathbb C^3$ with
+\[
+ (X^*X+Y^*Y)_{11}=c,\qquad (X^*X+Y^*Y)_{22}=d,\qquad G_4\geq tI .
+\]
+Here $G_4$ is the Gram matrix of the 2-copy map in the trace bound, with its original normalization. The test only uses the $4$ by $4$ positive semidefinite matrix of scalar products of the 4 columns, of rank at most $3$.
+\end{prop}
+\begin{proof}
+Necessity follows from the stretched middle states. Conversely place these columns in the last 3 coordinates of $\mathbb C^5$. Use the first 2 coordinate vectors divided by $\sqrt2$ as a pair $Z$ for both of the first colors before scaling them. Divide the columns for the third and fourth colors by $\sqrt c,\sqrt d$, respectively, grouping helicities by color into $5$ by $2$ matrices $U,V$. We must make the squared row norms of $Z,U,V$ agree.
+
+The 2 Hermitian differences $UU^*-ZZ^*$ and $VV^*-ZZ^*$ have trace zero. An orthonormal basis making both diagonals zero exists by the simultaneous zero diagonal result of Damm and Fa{\ss}bender \cite{damm}. Indeed, for the 2 differences $A,B$ the numerical range of $A+iB$ is convex by the Toeplitz-Hausdorff theorem. It contains the average of the diagonal entries, namely zero. Choose a unit vector attaining zero, compress both matrices to its orthogonal complement and repeat. Both traces remain zero at each step.
+
+In the resulting basis the common squared row norms are weights of sum $1$. None can vanish, since 4 settings have too few rows for injectivity. Dividing each row by the square root of its weight gives physical settings. The common unitary change preserves the full Gram matrix. Its first pair has the paired bound of Section $5$ after scaling and its last 2 copies have the required bound by hypothesis.
+\end{proof}
+
+This test leaves a smaller optimization when the spin $4$ strengths differ. A description by explicit inequalities for all 4 independent strengths, including the regimes where the middle color does not attain the minimum, remains to be found.
+
+\section{The first photon}
+
+The preceding matrices test a fixed vector against several fields. An atom exposed to the first field will in general have a different state when it sees the second one. We give a situation in which one can follow this change exactly. The observable will be the probability of at least one spontaneous emission during a prescribed sequence. This observable makes sense even when the subsequent fate of the atom is unknown.
+
+Take short resonant pulses, neglect decay during a pulse and allow complete decay of the excited component after it. Assume no other loss and no evolution of the ground component between pulses in the chosen frame. We count an emission in any channel, with perfect detection in the probabilistic description. For a dimensionless map $D$ write the pulse propagator as
+\[
+ \exp\left(-i\theta
+ \begin{pmatrix}0&D^*\\ D&0\end{pmatrix}\right)
+\]
+in ground and excited coordinates. This fixes the convention for the area $\theta$. In particular a singular value $1$ undergoes full transfer at $\theta=\pi/2$.
+
+\begin{prop}\samepage
+For maps $D_1,\ldots,D_l$ put $K_s=\cos(\theta_s\sqrt{D_s^*D_s})$. The probability of no emission starting at a unit ground vector $x$ is
+\[
+ \|K_l\cdots K_1 x\|^2 .
+\]
+If $0<\theta_s\|D_s\|<\pi$ for each $s$, the product is a strict contraction precisely when there is no common dark state.
+\end{prop}
+\begin{proof}
+The even powers in the exponential give $K_s$ as its ground to ground block. The excited component subsequently emits with probability one. Conditional on no emission the unnormalized remaining vector is therefore $K_s$ applied to the previous vector. Multiplication gives the probability formula.
+
+Each factor is a contraction. In the stated range of areas equality of norms is possible only on the kernel of $D_s$, where $K_s$ is the identity. Equality in the product would require the original vector to belong to all the kernels. The norm is attained in finite dimension, so this condition is also necessary for the norm to equal $1$.
+\end{proof}
+
+In particular if one period has product norm $\kappa<1$, the probability of no photon in $n$ periods is at most $\kappa^{2n}$. This assertion involves no assumption on optical pumping after emission. The restriction on areas excludes an exact return by a complete oscillation on a bright singular vector.
+
+There is also a direct small area interpretation of the optimization. With $\theta_s=\tau\sqrt{p_s}$ and the design fixed, the product $K$ satisfies
+\[
+ K=I-\frac{\tau^2}2G+O(\tau^4),\qquad
+ I-K^*K=\tau^2G+O(\tau^4)
+\]
+in operator norm, by the cosine series. Thus the least probability of a first photon, over initial states, is $\tau^2\lambda_{\min}(G)+O(\tau^4)$. The ordering can enter in higher terms. At full transfer the ordering can be used to our advantage.
+
+\begin{thm}\samepage
+Take a complete triple with unit strengths and area $\pi/2$ for every pulse. Use pairs of opposite helicities, alternating the patterns $(1,1,1)$ and $(1,1,-1)$ from pair to pair. For $n\geq1$ pairs the largest probability of no emission equals
+\[
+ \left(\max_{|M|\leq j}\left(\left|1-2\frac{(j+1)^2-M^2}{(j+1)(2j+1)}\right|\right)\right)^{2(n-1)}
+\]
+with value $1$ at $n=1$. For $j=3$ this is $4^{1-n}$.
+\end{thm}
+\begin{proof}
+Write $D_q=(I\otimes\langle q|)U$ at unit strengths. Its rows are orthonormal, and the 2 transverse row spaces are orthogonal. Thus the 2 no-emission factors are $I-D_q^*D_q$, and their product is the orthogonal projection
+\[
+ P=U^*(I\otimes |0\rangle\langle0|)U .
+\]
+With the sign change the projection becomes $TPT$, where $T$ is the identity on the first 2 blocks and minus the identity on the last.
+
+On the space of fixed $M$, $|M|\leq j$, the projection $P$ has rank one with unit vector $w_M=U^*|M,0\rangle$. The other unit vector is $Tw_M$, and their scalar product is $1-2P_{j+1,0}(M)$. At the 2 outside indices $P$ vanishes. Each new pair after the first multiplies the norm in a given block by the absolute value of this scalar product. Starting along the corresponding $w_M$ attains the largest value.
+
+For $j=3$ the scalar products at $|M|=0,1,2,3$ are $-1/7,-1/14,1/7,1/2$. This gives the formula.
+\end{proof}
+
+Thus with the 3 ultraviolet colors the probability of at least one photon is at least $3/4$ after 4 pulses, and at least $63/64$ after 8. If all 3 spherical components are accessible, 3 pulses of the same area, one on each component, give probability $1$ by orthogonality. These are statements about a first photon. Replacing it by a succession of directed recoils requires a return model.
+
+One can quantify errors in the full transfer calculation without diagonalizing any perturbed matrix. If the maps change to $\widetilde D_s$ with $\|\widetilde D_s-D_s\|\leq\delta_s$, Duhamel's formula for 2 unitary propagators and compression to the ground block give
+\[
+ \|\widetilde K_s-K_s\|\leq |\theta_s|\delta_s,\qquad
+ \|\widetilde K_l\cdots\widetilde K_1\|\leq
+ \|K_l\cdots K_1\|+\sum_s|\theta_s|\delta_s .
+\]
+The second inequality follows by telescoping contractions. For example, 4 ultraviolet pulses as above still give a strict contraction if a common error bound satisfies $\delta<1/(4\pi)$. This estimate covers errors in the pulse maps with the same ideal waiting rule. Incomplete decay during the waits would require retaining the excited component.
+
+We can make a connection with the counting problem of Section $3$ without assuming that each emission prepares the same ground state. The price is a prompt return assumption. Count an emission as recycled if the atom is back in the triplet before the next pulse. Stop on the first failure to recycle.
+
+\begin{prop}\samepage
+Repeat the 4-pulse sequence at $j=3$ under the hypotheses of the preceding theorem. Suppose each emission is recycled with a fixed conditional probability $r$, whatever the history. The returned state can depend on that history. Let $S_{l,n}$ be the probability that the first $n$ emissions occur and are recycled by the end of $l$ periods. Then
+\[
+ r^n\sum_{k=n}^l \binom{l}{k}(3/4)^k(1/4)^{l-k}
+ \ \leq\ S_{l,n}\ \leq\ r^n .
+\]
+An empty sum is understood to be zero.
+\end{prop}
+\begin{proof}
+For $r>0$ run an auxiliary experiment in which after every photon we use the conditional law of the returned state given successful recycling. Up to the $n$-th emission the probability of each successful history in the original experiment has the extra factor $r^n$, by successive conditioning. This proves the upper bound. The case $r=0$ is immediate for $n>0$.
+
+In the auxiliary experiment, given the past, each period has probability at least $3/4$ of producing a photon, by the first photon bound and convexity for mixed states. Realize the occurrence of a photon in period $a$ by testing an independent uniform variable $U_a$ against this conditional probability, and then sample the rest of that period conditionally. Every $U_a\leq3/4$ gives at least one photon. Counting these independent events proves the lower bound.
+\end{proof}
+
+For example, take $r=1-4\cdot10^{-5}$ and $l=20500$. The binomial variable has mean $\mu=15375$. Its probability of falling below $15000$ is at most $\exp(-375^2/(2\mu))$, by the elementary exponential bound for a binomial lower tail. Thus $S_{20500,15000}>0.54$. This is a sufficient condition in an ideal pulsed model. Long cascades, imperfect areas and motion during the sequence can all affect its use in a beam. In particular these photons need not supply equal directed recoils.
+
+\section{A velocity-dependent force}
+
+We turn to a second time regime. Consider a one-dimensional beam experiment in weak light. The usual Lorentzian response gives a force opposing motion at red detuning for a 2-level atom \cite{metcalf}. The question here is whether the sign can be made uniform over all coherent superpositions of the lower states, when the 3 colors have different wave numbers. We specify the approximation in detail.
+
+Let $\rho$ be a fixed positive ground matrix with $Tr(\rho)=1$. Work in the interaction picture for the internal levels. For each direction $\sigma=\pm1$ and setting $s$ write
+\[
+ A(z,t)=D_s U_\sigma(z,t),\qquad
+ U_\sigma(z,t)=diag_J\big(e^{i\sigma k_J z-i\Delta_J t}I_{2J+1}\big).
+\]
+Here $k_J=2\pi/\lambda_J$ in vacuum, $\Delta_J$ is the laser angular frequency minus the transition angular frequency, and the entries in $D_s$ now have units of angular frequency. We assume each color acts only on its designated transition. We express both directions in the same fixed spherical basis. The light in the 2 directions is sampled in separate trials with the same $\rho$. This excludes a standing wave term.
+
+\begin{defn}\samepage
+Along $z=z_0+vt$, let the optical coherence $Y$ be the bounded solution on the whole time axis of
+\[
+ \dot Y=-\gamma Y-iA(z_0+vt,t)\rho,\qquad \gamma>0 .
+\]
+The force in the frozen ground state approximation is
+\[
+ F_{s\sigma}=-2\hbar\,Re(Tr((\partial_z A)^*Y)),\qquad
+ F=\frac12\sum_{\sigma=\pm1}\sum_s p_s F_{s\sigma}.
+\]
+All fields in the trace are evaluated along the trajectory.
+\end{defn}
+
+Indeed the interaction Hamiltonian has off-diagonal blocks $\hbar A,\hbar A^*$. At first order in the fields the excited population vanishes and the excited to ground block of the commutator gives $-iA\rho$. We include a common coherence decay $\gamma$. Taking the expectation of the negative spatial derivative of the Hamiltonian gives the trace formula to second order. The approximation describes the interval after the optical transient and before significant redistribution of the ground state. It can also be interpreted as a coefficient in a weak field expansion with the incident density matrix prescribed anew in each run.
+
+\begin{lem}\samepage
+Put $L(x)=\gamma/(\gamma^2+x^2)$. If $G$ is diagonal, then the force is independent of $z_0,t$ and is given by
+\[
+ F=\hbar\sum_{JM}\rho_{JM,JM}G_{JM,JM} k_J
+ \big[L(\Delta_J-k_Jv)-L(\Delta_J+k_Jv)\big].
+\]
+The same formula holds for arbitrary $G$ when $\rho$ is diagonal.
+\end{lem}
+\begin{proof}
+Variation of constants gives the bounded solution as the integral from the infinite past. The homogeneous solution grows toward the past unless zero. Integrating each exponential gives
+\[
+ Y=-i A R_\sigma\rho,\qquad
+ R_\sigma=diag_J\left(\frac{I_{2J+1}}{\gamma-i(\Delta_J-\sigma k_Jv)}\right).
+\]
+Write $K=diag_J(k_J I_{2J+1})$. Since $\partial_z A=i\sigma AK$, averaging first over settings gives
+\[
+ \sum_s p_s F_{s\sigma}=
+ 2\hbar\sigma\,Re(Tr(K U_\sigma^*G U_\sigma R_\sigma\rho)).
+\]
+Under either diagonality hypothesis only diagonal entries enter the trace, and the phase factors cancel. Taking the real part and averaging the 2 directions proves the formula.
+\end{proof}
+
+The general formula before cancellation can contain beat terms. We compare all designs at the same $z_0,t$, even if such terms occur. For $v\ne0$ define
+\[
+ b_J(v)=\frac{\hbar k_J}{v}
+ \big[L(\Delta_J+k_Jv)-L(\Delta_J-k_Jv)\big]
+ =\frac{-4\hbar\gamma\Delta_J k_J^2}
+ {[\gamma^2+(\Delta_J+k_Jv)^2][\gamma^2+(\Delta_J-k_Jv)^2]} .
+\]
+The second expression extends to $v=0$. All these numbers are strictly positive if all detunings are red.
+
+\begin{thm}\samepage
+For any complete triple with red detunings, the sharp collinear bound in the frozen ground state approximation is
+\[
+ \max_{\text{designs}}\left(\inf_\rho\left(-\frac{F}{v}\right)\right)
+ =\min_J(b_J(v)|c_J|^2h_J),\qquad v\ne0 .
+\]
+The same formula at $v=0$ holds for $-\partial_vF|_{v=0}$. The diagonal 4-setting design of Section $5$ attains both bounds simultaneously for all velocities and has $F(0)=0$ for every $\rho$.
+\end{thm}
+\begin{proof}
+For any design use a magnetic basis state as the incident state. Its density matrix is diagonal, so the lemma gives $b_J(v)G_{JM,JM}$ for the tested quantity, including the derivative at $0$. The mean of the tests at $M,-M$ is $b_J(v)|c_J|^2g_J(M)$. Minimizing gives the upper bound. In the diagonal construction the force quotient is a convex combination of these latter numbers, with coefficients $\rho_{JM,JM}$. A single minimizing basis state realizes the infimum. The vanishing at rest follows from the difference of the Lorentzians.
+\end{proof}
+
+In particular $vF<0$ for every $v\ne0$ in this design. In gadolinium the 3 factors $h_J$ are $2/7,1/8,3/14$. They determine how much field must be allocated to each transition if one wishes to protect the weakest initial state.
+
+\begin{cor}\samepage
+At a fixed velocity let $a_J=b_J(v)h_J$, and suppose that the power constraint is $\sum_J |c_J|^2/\eta_J\leq P$ with all $\eta_J>0$. The optimal lower bound is
+\[
+ \beta=\frac{P}{\sum_J 1/(\eta_J a_J)} .
+\]
+It is attained by $|c_J|^2=\beta/a_J$. At zero velocity the optimal red detuning for each color separately is $-\gamma/\sqrt3$.
+\end{cor}
+\begin{proof}
+To reach a lower bound $\beta$ each squared strength must be at least $\beta/a_J$. Summation gives the answer, with equality at the indicated strengths. At rest $b_J(0)$ is proportional to $x/(\gamma^2+x^2)^2$ for $x=-\Delta_J>0$. Its derivative has the sign of $\gamma^2-3x^2$.
+\end{proof}
+
+For equal $b_J$ and $\eta_J=1$ the squared strengths for gadolinium are in the proportions
+\[
+ |c_2|^2:|c_3|^2:|c_4|^2=21:48:28 .
+\]
+The minimum mean squared coupling at this allocation is $6P/97$. For real lasers the conversion efficiencies and the slightly different Doppler factors must be restored. In particular the ratio above is a reference calculation in coupling units.
+
+A dimensionless picture illustrates the velocity range. Write $u=kv/\gamma$ and $d=-\Delta/\gamma$. The ratio of the single-color coefficient to its value at rest is
+\[
+ \frac{b(v)}{b(0)}=\frac{(1+d^2)^2}{(1+(u-d)^2)(1+(u+d)^2)} .
+\]
+\begin{center}
+\begin{tikzpicture}[x=3.35cm,y=1.86cm,font=\small]
+\foreach \y in {0,0.5,1,1.5}{
+\draw[ink!17] (0,\y) to (3.2,\y);
+\node[left] at (0,\y) {$\y$};}
+\foreach \x in {0,1,2,3}{\draw[ink!40] (\x,0) to (\x,-.045);
+\node[below] at (\x,-.045) {$\x$};}
+\draw[ink] (0,1.8) to (0,0) to (3.23,0);
+\foreach \d/\col in {0.577350269/sea,1/wine,2/ink}{
+\draw[very thick,\col] plot[domain=0:3.2,samples=90] (\x,{(1+\d*\d)^2/((1+(\x-\d)^2)*(1+(\x+\d)^2))});}
+\node[sea,right] at (3.3,1.4) {$d=1/\sqrt3$};
+\node[wine,right] at (3.3,1.0) {$d=1$};
+\node[ink,right] at (3.3,.6) {$d=2$};
+\node[above right] at (0,1.67) {$b(v)/b(0)$};
+\node at (1.6,-.52) {$|kv|/\gamma$};
+\end{tikzpicture}
+\end{center}
+Each curve uses its own normalization. The maximum moves away from rest for $d>1$, as follows by minimizing the denominator as a quadratic in $u^2$. A design chosen for a slow sample can therefore be quite different from one chosen for a beam. Neither this calculation nor the first photon calculation determines a diffusion coefficient. That additional quantity is needed even to estimate a limiting temperature.
+
+\section{Periodic optical pumping}
+
+What happens if the same atom sees all 4 settings in succession, for many periods? In Section $9$ the ground density matrix was prescribed. We now let it evolve, allowing arbitrary field strengths and spontaneous emission. We assume that every emission returns to the ultraviolet triplet. This assumption isolates optical pumping from the losses discussed in Section $3$.
+
+Use the $21$ lower states and $7$ upper states of Section $4$. Write $\Pi_J$ for the lower projections, $\Pi_e$ for the upper projection and $D_{sJ}$ for the block of $D_s$ on $V_J$. In each period of length $T$ apply the 4 settings of Section $5$ in any fixed order,
+\[
+ q=\pm1,\qquad (1,\varepsilon,q),\qquad \varepsilon=\pm1 .
+\]
+All 3 strengths are nonzero. Allow any durations $\tau_s>0$ with sum $T$. The phase changes are changes in the fields, with the density matrix continuous at the switches.
+
+In a single laser rotating frame, with detunings $d_J$, take the Hamiltonian in angular frequency units and the emission operators to be
+\[
+ H_s=\begin{pmatrix} \displaystyle\sum_J d_J I_{V_J}&D_s^*\\ D_s&0\end{pmatrix},
+ \qquad L_{Jp}=\sqrt{\frac{7\Gamma_J}{2J+1}}\,B_{Jp}^*,
+ \qquad p=-1,0,1 .
+\]
+Here $I_{V_J}$ acts by zero on the other lower spaces. Embed each $L_{Jp}$ as a map from the upper space to $V_J$, zero elsewhere. The 3 rates $\Gamma_J$ are positive. We treat the different colors and emission polarizations as separate decay channels. By Section $4$,
+\[
+ \sum_p L_{Jp}^*L_{Jp}=\Gamma_J\Pi_e,\qquad
+ \Gamma=\sum_J\Gamma_J .
+\]
+There is no magnetic mixing or additional dephasing. The equation during setting $s$ is
+\[
+ \dot\rho=\mathcal L_s(\rho)=K_s\rho+\rho K_s^*+
+ \sum_{Jp}L_{Jp}\rho L_{Jp}^*,\qquad
+ K_s=-iH_s-\frac{\Gamma}2\Pi_e .
+\]
+For general results on periodic Lindblad equations see Menczel and Brandner \cite{menczel}. Here the individual settings can have large dark spaces. We give a direct argument using the 2 helicities.
+
+\begin{thm}\samepage
+For every choice of the real detunings and positive durations, the evolution through 2 periods sends every density matrix to a positive definite matrix. There is a unique $T$-periodic density matrix, positive definite at every time, and all solutions starting at density matrices converge to it exponentially.
+\end{thm}
+\begin{proof}
+Let $W(t,a)$ be the invertible propagator of $\dot x=K_sx$ and $S(t)$ the range of $\rho(t)$. Variation of constants gives
+\[
+ \rho(t)=W(t,a)\rho(a)W(t,a)^*
+ +\sum_{Jp}\int_a^t W(t,r)L_{Jp}\rho(r)L_{Jp}^*W(t,r)^*\,dr .
+\]
+Iteration gives positivity, and the equation preserves the trace. By positivity and continuity of the integrands,
+\[
+ S(t)\supset W(t,a)S(a),\qquad
+ S(t)\supset W(t,r)L_{Jp}S(r)\quad(a\leq r\leq t).
+\]
+Indeed a vector orthogonal to the range on the left has zero quadratic form in every summand and at every integration time.
+
+In particular the rank cannot decrease. At time $t$ in a setting, including its right endpoint but excluding its left endpoint, the rank just before $t$ equals the rank at $t$, by continuity of a nonzero minor. Thus $S(t-h)=e^{-hK_s}S(t)$ for all sufficiently small $h>0$. The second inclusion gives invariance of $S(t)$ under $e^{hK_s}L_{Jp}e^{-hK_s}$. At $h=0$ and by differentiation we get invariance under both $L_{Jp}$ and $[K_s,L_{Jp}]$.
+
+Put $\mathcal E(t)=\Pi_e S(t)$. Projecting the commutator onto the upper space gives invariance of $\mathcal E(t)$ under $D_{s4}B_{4p}^*$ for each $p$. Remove the common nonzero scalar from $D_{s4}$, leaving $B_{4q}$. At $p=q$ the product is diagonal with entries
+\[
+ \frac{(4+qm)(5+qm)}{56},\qquad -3\leq m\leq3 .
+\]
+These are distinct. Hence $\mathcal E(t)$ is spanned by a subset of the magnetic basis vectors $e_m$, by polynomial interpolation. At $p=0$ the product sends $e_m$ to a nonzero multiple of $e_{m-q}$ whenever $|m-q|\leq3$, by the table in Section $4$. Thus every nonzero $\mathcal E(t)$ contains $e_{-3q}$. If it contains $e_{3q}$ it is the entire upper space.
+
+We explain why the extreme reached in one setting survives to the next. If $\mathcal E(t)$ is nonzero at an interior time, it stays nonzero on a small open interval by continuity of $W$. On this interval $S(t)$ contains the fixed ground vector $g=B_{4q}^*e_{-3q}$ by jump invariance. Write $b$ for the right endpoint of the setting. Then $e^{(b-t)K_s}g$ belongs to $S(b)$ throughout the interval. Analytic continuation to $t=b$ and differentiation put both $g$ and $K_sg$ in $S(b)$. The ground part of $K_sg$ is proportional to $g$, and its upper part is a nonzero multiple of $e_{-3q}$. Thus $e_{-3q}$ itself belongs to $S(b)$.
+
+At the start of the next setting, $W(t,b)e_{-3q}$ still has a nonzero coordinate at $-3q$ for $t$ close to $b$. The coordinate space property puts $e_{-3q}$ in $\mathcal E(t)$. With the same helicity the preceding argument applies again. With opposite helicity the shift now fills the entire upper space. Jump invariance then puts every lower space in $S(t)$, since $\sum_p B_{Jp}^*B_{Jp}=I_{V_J}$. Together with the full upper projection this gives rank $28$.
+
+Finally some upper component must occur in the first period. Otherwise every nonzero initial support vector $x$ evolves under $W$ entirely in the ground space, as $e^{-itH_g}x$ with the same ground block $H_g$ in all 4 settings. Consequently $D_s e^{-itH_g}x=0$ throughout the interval of each setting. Analyticity gives $D_s x=0$ for all $s$, contradicting Section $5$. The first opposite helicity after an excited interval occurs by the end of the second period.
+
+Let $M$ be the period map. Compactness gives $M^2(\rho)\geq\delta I$ for every density matrix and some $\delta>0$. On traceless Hermitian matrices $M^2$ contracts the trace norm by a factor at most $1-28\delta$. Indeed write such a matrix as a multiple of the difference of 2 states on orthogonal supports and subtract $\delta I$ from both images. The unique fixed state of $M^2$ is fixed by $M$ as well. This gives exponential convergence at period boundaries and hence throughout the period by trace norm contractivity. The rank argument gives strict positivity at every phase.
+\end{proof}
+
+Denote by $p(d)$ the mean of $Tr(\Pi_e\rho(t))$ over one period in this periodic state. We compute the mean radiation pressure for a prescribed velocity $v$. As in Section $9$ we use separate trials in directions $\sigma=\pm1$, with the same settings in a fixed spherical basis. Each trial now reaches its own periodic state. The detunings are $d=\Delta-\sigma kv$, with $k=(k_2,k_3,k_4)$ and $k_J>0$. For example, the difference of the first and last Doppler shifts at $100$ m/s is $5.33$ MHz in ordinary frequency units, from the separation $532.977\,\mathrm{cm}^{-1}$ of the lower levels. Indeed the change of frame multiplying the ground amplitudes by $U_\sigma(z_0+vt,t)$ of Section $9$ gives this ground block. The scalar phases acquired by each emission operator cancel in the equation.
+
+\begin{thm}\samepage
+Let $\overline F(v)$ be the equally weighted mean of the 2 period averaged forces. With $A=\hbar\sum_J k_J\Gamma_J$ one has
+\[
+ \overline F(v)=\frac A2\big(p(\Delta-kv)-p(\Delta+kv)\big).
+\]
+For every fixed schedule as above there are open intervals of $u>0$, arbitrarily far out on the ray $\Delta=-uk$, where $\overline F'(0)<0$. Each such strict inequality persists under small changes of the detunings and durations.
+\end{thm}
+\begin{proof}
+Write $\rho$ in ground and excited blocks as $\left(\begin{smallmatrix}R&Y^*\\Y&Q\end{smallmatrix}\right)$ and $Y_J$ for the columns on $V_J$. The lower population balance and the force from the spatial derivative of the interaction, taken before the change of frame, are
+\[
+ \frac{d}{dt}Tr(\Pi_J\rho)=2\,Im(Tr(D_{sJ}^*Y_J))+\Gamma_J Tr(Q),
+ \qquad
+ F_\sigma=-2\sigma\hbar\sum_J k_J Im(Tr(D_{sJ}^*Y_J)).
+\]
+Here we assume zero mean spontaneous recoil. The integral of each population derivative over a period vanishes. This gives the asserted formula, including its sign.
+
+The function $p$ is strictly positive and real analytic in the detunings and positive durations. Indeed the period map is a product of matrix exponentials, and $I-M$ is invertible on traceless Hermitian matrices by the preceding proof. Solving for the fixed state with trace $1$ and integrating over the settings preserve real analyticity.
+
+Put $f(u)=p(-uk)$. Then $\overline F'(0)=A f'(u)$ at $\Delta=-uk$. To see that $f(u)$ tends to zero, use the coherence equation
+\[
+ \dot Y_J=(-iuk_J-\Gamma/2)Y_J-i(D_s R)_J+iQD_{sJ}.
+\]
+The trace norm of $Y_J$ is at most $1/2$, by Cauchy-Schwarz applied to the 2 factors of $\rho=\sqrt\rho\sqrt\rho$. The sum of the trace norms of the 2 driving terms is bounded by $\|D_s\|(Tr(R)+Tr(Q))=\|D_s\|$. Integration over the interval $I_s$ of each setting gives
+\[
+ \left\|\int_{I_s}Y_J(t)\,dt\right\|_1
+ \leq\frac{1+\tau_s\|D_s\|}{u k_J}.
+\]
+By the population balance, for every $J$ we have
+\[
+ 0<f(u)\leq
+ \frac{2\sum_s\|D_{sJ}\|(1+\tau_s\|D_s\|)}{T\Gamma_J k_J u}.
+\]
+Starting at any $u_0>0$, choose $u_1>u_0$ with $f(u_1)<f(u_0)$. The mean value theorem gives a negative derivative between them, and continuity gives the open sets claimed.
+\end{proof}
+
+For a specified schedule one can test the sign at any detuning with a finite calculation. This avoids numerical differentiation of long runs of the master equation. Write $\ell(X)=Tr(\Pi_e X)$ and form the product in time order, with the earliest setting on the right,
+\[
+ \prod_s^{\leftarrow}\exp\left(\tau_s
+ \begin{pmatrix}\mathcal L_s&0\\ \ell&0\end{pmatrix}\right)
+ =\begin{pmatrix} M&0\\ a&1\end{pmatrix}.
+\]
+Thus $a$ integrates the upper population over one period. Use a prime for the derivative at $h=0$ along $d=\Delta-hk$. For each exponent $B$ in this product the upper right block of
+\[
+ \exp\begin{pmatrix}B&B'\\0&B\end{pmatrix}
+\]
+is the derivative of $\exp(B)$, by the power series. Equivalently multiply these enlarged matrices in the same order to differentiate the product.
+
+\begin{prop}\samepage
+Let $\rho_0$ be the trace one fixed state of $M$ at $d=\Delta$. Solve $(I-M)\eta=M'(\rho_0)$ with $Tr(\eta)=0$. Then
+\[
+ \overline F'(0)<0
+ \quad\Longleftrightarrow\quad
+ a'(\rho_0)+a(\eta)<0 .
+\]
+This test includes the redistribution of population when the velocity changes.
+\end{prop}
+\begin{proof}
+Trace preservation makes $M'(\rho_0)$ traceless. Differentiating the normalized fixed state equation gives the unique solution $\eta$ as the derivative of the initial state. Since $p(d)=a(\rho_0)/T$ with both factors evaluated at $d$, the force derivative is $A(a'(\rho_0)+a(\eta))/T$.
+\end{proof}
+
+Devlin and Tarbutt \cite{devlin,devlin2} have studied the competing signs of Doppler and polarization gradient forces in systems with dark states. Here each trial uses traveling waves in a single direction. There is no standing wave or imposed spatial polarization gradient. Can we reverse the slope at fixed red detunings by changing only the switching time? Consider the following 2 experiments in the closed model. In units with $\hbar=\Gamma=k_2=1$ take $\Gamma_J=1/3$, $c_J=1$ and
+\[
+ k=\frac{(27135695,26920571,26602718)}{27135695},\qquad \Delta=-k .
+\]
+These wave number ratios use the tabulated level differences as exact inputs. Use the order $(q,\varepsilon)=(+,+),(-,+),(+,-),(-,-)$, giving all 4 settings the same duration $\tau$.
+
+\begin{thm}\samepage
+For these parameters the force slope satisfies
+\[
+ \begin{array}{c|c}
+ \tau & \text{Interval containing }\overline F'(0)\\ \hline
+ 1 &(0.02126745,0.02126746)\\
+ 2 &(-0.07091438,-0.07091437)
+ \end{array}
+\]
+Thus doubling the switching time changes the sign, with the 3 detunings, strengths and relative time fractions unchanged.
+\end{thm}
+\begin{proof}
+We detail a computation with interval bounds. Give a lower state the index $M-q$ and an upper state the index $m$. During one setting the generator preserves the difference of the 2 indices of a matrix unit. Indeed the Hamiltonian preserves each index and an emission adds the same $p-q$ to both. The parity of the difference is independent of $q$. Starting from the identity we can therefore restrict to the even differences. This space contains the periodic state by convergence, and also its derivative. Its dimension is $15^2+13^2=394$.
+
+Append the fluorescence integral as a coordinate of difference zero. Denote the resulting period matrix by $U$ and its derivative along $d=-uk$ at $u=1$ by $U'$. Let $r$ be the identity matrix written as a column with a final zero, and $e$ the last coordinate vector. Solve
+\[
+ B=I-U+rr^t+ee^t,\qquad Bz=r,\qquad By=U'z .
+\]
+Taking the trace in the first block gives normalization and hence the fixed state. The last coordinate of $z$ is its integrated fluorescence. The contraction on traceless matrices proves invertibility. Differentiating gives the second system, so the slope is $A e^t y/(4\tau)$.
+
+The program \texttt{intervals.py} uses complex ball arithmetic \cite{arb} at $128$ bits. It enters each dipole coefficient as the signed square root of a rational number. For $(q,\varepsilon)=(+,+)$ it forms the augmented exponential and its derivative separately on each difference space by the block formula above. The other settings follow by sending magnetic indices to $q$ times themselves and multiplying the 3 lower spaces by $1,q\varepsilon,q$. This uses the reflection sign $(-1)^J$ of the dipole coefficients. Emission phases cancel. Squaring a propagation matrix gives duration $2$, with the derivative obtained by the product rule. Multiplication in time order and interval solution of the 2 systems give the strict intervals displayed.
+\end{proof}
+
+For a separate check at $\tau=2$, the program \texttt{periodic.py} evolves all $28^2$ entries and computes the force from the optical coherences. A centered difference with velocity step $10^{-4}$ gives $-0.07091437$ to 8 decimal places. The switching example concerns the model with the stated inputs. The individual branch rates were chosen for illustration.
+
+We can see the reversal directly in the fluorescence curves. Here the horizontal variable is $u$ on the ray $\Delta=-uk$, with $k_2=1$. The points at $u=1$ are the 2 experiments in the theorem. The short black segments have slopes $\overline F'(0)/A$.
+\begin{center}
+\begin{tikzpicture}[x=3.55cm,y=29cm,font=\small]
+\foreach \y/\lab in {.04/0.04,.08/0.08,.12/0.12,.16/0.16}{
+ \draw[ink!17] (0,\y) to (3.5,\y);
+ \node[left,ink] at (0,\y) {$\lab$};}
+\foreach \x in {0,0.5,1,1.5,2,2.5,3,3.5}{
+ \draw[ink!13] (\x,.02) to (\x,.18);
+ \node[below,ink] at (\x,.02) {$\x$};}
+\draw[ink!45] (0,.18) to (0,.02) to (3.5,.02);
+\draw[ink!55,dashed] (1,.02) to (1,.18);
+\draw[thick,wine] plot coordinates {
+(0.00,0.0624689) (0.05,0.0625067) (0.10,0.0626199) (0.15,0.0628088) (0.20,0.0630732)
+(0.25,0.0634131) (0.30,0.0638284) (0.35,0.0643186) (0.40,0.0648831) (0.45,0.0655206)
+(0.50,0.0662294) (0.55,0.0670068) (0.60,0.0678494) (0.65,0.0687526) (0.70,0.0697105)
+(0.75,0.0707159) (0.80,0.0717603) (0.85,0.0728333) (0.90,0.0739234) (0.95,0.0750174)
+(1.00,0.0761009) (1.05,0.0771585) (1.10,0.0781741) (1.15,0.0791310) (1.20,0.0800126)
+(1.25,0.0808029) (1.30,0.0814868) (1.35,0.0820504) (1.40,0.0824821) (1.45,0.0827719)
+(1.50,0.0829127) (1.55,0.0828997) (1.60,0.0827309) (1.65,0.0824068) (1.70,0.0819306)
+(1.75,0.0813076) (1.80,0.0805454) (1.85,0.0796531) (1.90,0.0786416) (1.95,0.0775227)
+(2.00,0.0763090) (2.05,0.0750138) (2.10,0.0736505) (2.15,0.0722323) (2.20,0.0707722)
+(2.25,0.0692828) (2.30,0.0677758) (2.35,0.0662626) (2.40,0.0647532) (2.45,0.0632570)
+(2.50,0.0617826) (2.55,0.0603374) (2.60,0.0589280) (2.65,0.0575603) (2.70,0.0562390)
+(2.75,0.0549682) (2.80,0.0537513) (2.85,0.0525907) (2.90,0.0514884) (2.95,0.0504455)
+(3.00,0.0494625) (3.05,0.0485393) (3.10,0.0476753) (3.15,0.0468692) (3.20,0.0461192)
+(3.25,0.0454232) (3.30,0.0447785) (3.35,0.0441822) (3.40,0.0436310) (3.45,0.0431214)
+(3.50,0.0426496)
+};
+\draw[thick,sea] plot coordinates {
+(0.00,0.1664262) (0.05,0.1664089) (0.10,0.1663528) (0.15,0.1662463) (0.20,0.1660706)
+(0.25,0.1658011) (0.30,0.1654087) (0.35,0.1648619) (0.40,0.1641288) (0.45,0.1631790)
+(0.50,0.1619858) (0.55,0.1605282) (0.60,0.1587920) (0.65,0.1567711) (0.70,0.1544681)
+(0.75,0.1518939) (0.80,0.1490673) (0.85,0.1460143) (0.90,0.1427661) (0.95,0.1393581)
+(1.00,0.1358278) (1.05,0.1322136) (1.10,0.1285525) (1.15,0.1248795) (1.20,0.1212261)
+(1.25,0.1176191) (1.30,0.1140800) (1.35,0.1106246) (1.40,0.1072625) (1.45,0.1039966)
+(1.50,0.1008242) (1.55,0.0977369) (1.60,0.0947222) (1.65,0.0917654) (1.70,0.0888517)
+(1.75,0.0859690) (1.80,0.0831101) (1.85,0.0802738) (1.90,0.0774656) (1.95,0.0746963)
+(2.00,0.0719809) (2.05,0.0693354) (2.10,0.0667757) (2.15,0.0643157) (2.20,0.0619661)
+(2.25,0.0597343) (2.30,0.0576244) (2.35,0.0556374) (2.40,0.0537715) (2.45,0.0520226)
+(2.50,0.0503844) (2.55,0.0488492) (2.60,0.0474085) (2.65,0.0460535) (2.70,0.0447761)
+(2.75,0.0435697) (2.80,0.0424300) (2.85,0.0413549) (2.90,0.0403448) (2.95,0.0394015)
+(3.00,0.0385274) (3.05,0.0377243) (3.10,0.0369933) (3.15,0.0363336) (3.20,0.0357424)
+(3.25,0.0352150) (3.30,0.0347446) (3.35,0.0343229) (3.40,0.0339403) (3.45,0.0335862)
+(3.50,0.0332505)
+};
+\draw[ink,line width=.9pt] (.77,.0711640) to (1.23,.0810378);
+\draw[ink,line width=.9pt] (.77,.1522894) to (1.23,.1193663);
+\filldraw[fill=wine,draw=white] (1,.07610089) circle (2.6pt);
+\filldraw[fill=sea,draw=white] (1,.13582785) circle (2.6pt);
+\node[above,sea] at (.5,.163) {$\tau=2$};
+\node[below,wine] at (.5,.063) {$\tau=1$};
+\node[above,ink] at (2.78,.14) {Mean upper population $p(-uk)$};
+\node[ink] at (1.75,-.004) {Detuning parameter $u$};
+\end{tikzpicture}
+\end{center}
+The program \texttt{scan.py} computes the curves by solving the periodic state equation at intervals of $0.05$. The largest sampled values on $[0,3.5]$ are $0.082913$ at $u=1.50$ for $\tau=1$, and $0.166426$ at $u=0$ for $\tau=2$.
+
+Why should the switching time matter so much? Claude suggested looking at the spectrum of the middle color. In the positive helicity its successive amplitudes are $1,0,-1,0$, each lasting $\tau$. The negative helicity has the same pattern delayed by $\tau$. Write $a(t)$ for the first envelope and $\Omega=\pi/(2\tau)$. Since $a(t+2\tau)=-a(t)$ there is no carrier. More precisely, for $n\ne0$ direct integration gives
+\[
+ a_n=\frac1{4\tau}\int_0^{4\tau}a(t)e^{-in\Omega t}\,dt
+ =\frac{(1-(-1)^n)(1-e^{-in\pi/2})}{2\pi i n}.
+\]
+Thus $|a_n|^2=2/(\pi^2 n^2)$ for odd $n$, and all even coefficients vanish. The mean square is $1/2$. Consequently the first pair of sidebands carries $8/\pi^2$ of the power of the middle color, in each helicity.
+
+At $u=1$ the higher frequency member of this pair has detuning $-k_3+\Omega$. This gives $+0.579$ at $\tau=1$ and $-0.207$ at $\tau=2$. In particular the 3 nominal laser frequencies can all be red while a substantial part of one field is blue. The other 2 colors have period $2\tau$ in each helicity and retain a carrier.
+
+We tested this interpretation by changing both $\tau$ and the common strength $c_J=c$. The last 2 rows give the maximizing $u$ on the coarser grid $0,0.2,\ldots,6$, with the same wave numbers and decay rates as before.
+\[
+ \begin{array}{c|rrrrrr}
+ \tau&0.5&0.7&1&1.4&2&3\\ \hline
+ \Omega&3.14&2.24&1.57&1.12&0.79&0.52\\
+ c=1&3.2&2.2&1.6&0.8&0&0\\
+ c=0.4&2.4&2.0&1.6&1.2&0.8&0.4
+ \end{array}
+\]
+The peak often follows the first sideband, whose resonance occurs at $u=\Omega/k_3$. For example, at $\tau=2$ a peak near that resonance is visible at the lower strength, whereas the larger strength gives a maximum at the origin on this grid. The Fourier calculation gives the power in each component exactly. The location of the fluorescence maximum also depends on the optical pumping by the other colors. The sign proof uses the full equation.
+
+\medskip
+
+\noindent\textbf{Two helicities.} There is another way to get rid of the dark space of Section $4$. Keep all the relative phases fixed in the laser rotating frame and use just $+,-$, for any positive durations. Absorb the fixed phases into the strengths. Write $D_+,D_-$ for the 2 maps, $H_g=\sum_J d_J I_{V_J}$ and
+\[
+ \mathcal D=\{x\mid D_+ e^{-itH_g}x=D_-e^{-itH_g}x=0\text{ for all }t\}.
+\]
+Thus $\mathcal D$ consists of the amplitudes which remain dark during the free evolution as well. This distinction, and the criterion below, were pointed out to us by Claude.
+
+\begin{thm}\samepage
+For the 2 helicities with unchanged phases the conclusion of Theorem $10.1$ holds precisely when
+\[
+ d_4\ne d_2,\qquad d_4\ne d_3 .
+\]
+In all cases the dimensions of the persistent dark space and the space of fixed operators of the period map are as follows.
+\[
+ \begin{array}{c|cc}
+ \text{Detunings}&\dim(\mathcal D)&\dim(ker(I-M))\\ \hline
+ d_2=d_3=d_4&7&49\\
+ d_2=d_4\ne d_3&1&1\\
+ d_3=d_4\ne d_2&2&4\\
+ d_4\notin\{d_2,d_3\}&0&1
+ \end{array}
+\]
+When $\mathcal D\ne0$ the periodic states are precisely the constant density matrices supported on $\mathcal D$.
+\end{thm}
+\begin{proof}
+A vector belongs to $\mathcal D$ exactly when its components in the distinct eigenspaces of $H_g$ are killed by both maps. This follows by independence of the exponentials. With the notation of Section $4$, the common kernel before imposing this invariance is
+\[
+ C^{-1}U^*(V_3\otimes |0\rangle).
+\]
+The copy of $V_3$ on the right is the upper spin space. For its basis vector $e_m$ the squared moduli of the 3 coefficients before scaling are
+\[
+ \frac{9-m^2}{21},\qquad \frac{m^2}{12},\qquad \frac{16-m^2}{28}.
+\]
+In each magnetic index the kernel is a line. Its last component never vanishes. The first is absent at $m=\pm3$, and the second vanishes at $m=0$. Thus the line survives at $m=0$ if $d_2=d_4$, at $m=\pm3$ if $d_3=d_4$, and elsewhere only if all 3 detunings agree. In particular $H_g$ acts on $\mathcal D$ by the scalar $d_4$.
+
+The passage from excitation to full rank in the proof of Theorem $10.1$ uses only the spin $4$ block, the jumps and the passage to the opposite helicity. If there is no excitation during the first period, the same analyticity argument gives $D_\pm e^{-itH_g}x=0$ for all $t$ on the initial support. Thus unless this support lies in $\mathcal D$, the state has full rank after 2 periods. When $\mathcal D=0$ the contraction argument applies unchanged.
+
+Suppose now that $\mathcal D\ne0$ and let $P$ project onto it. The Hamiltonian commutes with $P$ and the jumps vanish on its range. Hence
+\[
+ \frac{d}{dt}P\rho(t)P=\sum_{Jp} PL_{Jp}\rho(t)L_{Jp}^*P\geq0 .
+\]
+Every operator supported on $\mathcal D$ is fixed. For a state on the orthogonal complement the weight transferred to $\mathcal D$ in 2 periods has a strictly positive minimum by the full rank assertion and compactness. The evolution of $(I-P)\rho(I-P)$ is autonomous, as is seen by compressing the equation. Its trace therefore decreases geometrically at the successive double periods. Positivity makes the mixed blocks tend to zero, while $P\rho P$ converges by monotonicity. Thus every state converges to a state on $\mathcal D$. Since density matrices span the matrix space, the fixed operators have dimension $\dim(\mathcal D)^2$ in this case.
+\end{proof}
+
+In particular the fixed space can be 1-dimensional for 2 quite different reasons. With $d_2=d_4\ne d_3$ there is exactly 1 stationary dark state. Changing just $d_4$ so that it differs from both other detunings gives a unique periodic state with strictly positive fluorescence.
+
+Keep the wave numbers fixed with $k_4$ different from $k_2,k_3$. In the 2-setting experiment let $f(u)$ again denote the mean upper population at $d=-uk$. At $u=0$ all stationary states give the same answer $f(0)=0$. How fast does the light come back as we move away from this point?
+
+\begin{thm}\samepage
+With unchanged phases and any positive durations of the 2 helicities we have
+\[
+ f(u)=c u^2+O(u^4),\qquad c>0
+\]
+near $u=0$. The force slope at zero velocity is positive for all sufficiently small $u>0$ and negative on open intervals arbitrarily far out on the same red ray.
+\end{thm}
+\begin{proof}
+For $u\ne0$ the trace-normalized periodic state is unique. Its entries at the beginning of a period are quotients of real analytic functions of $u$, by solving the fixed point equation with one trace constraint. The denominator is nonzero off $0$ and has at most a finite order zero at $0$. Boundedness makes any singularity removable. Propagating the extended state gives a periodic state at $0$, necessarily a constant dark ground state $R_0$ by the preceding theorem. The extension is uniform on the closed period by the matrix exponential formulas.
+
+Choose the phases of the 3 lower spaces so that the strengths are real. This only multiplies the jumps by phases. Complex conjugation followed by changing the sign on the upper space takes the equation at $u$ to the one at $-u$. Indeed conjugation replaces $H_s$ by $-\overline{H_s}$ in the commutator, and the sign change restores the off-diagonal blocks. Hence $f$ is even and real analytic.
+
+If the quadratic coefficient vanished we would have $f(u)=O(u^4)$. Positivity of the block density matrix and Cauchy-Schwarz give
+\[
+ \int_0^T\|Y(t)\|_1\,dt
+ \leq\int_0^T\sqrt{Tr(R(t))Tr(Q(t))}\,dt
+ \leq T\sqrt{f(u)}=O(u^2).
+\]
+Put $K=\sum_J k_J I_{V_J}$. Integrate the ground equation over the period. Its commutator with the ground Hamiltonian contributes $iu[K,\int_0^T R(t)\,dt]$. The optical terms are $O(u^2)$ by the last estimate, and the jump term has trace norm $\Gamma T f(u)$. The sum vanishes by periodicity. Division by $u$ and passage to the limit give $[K,R_0]=0$.
+
+Thus the support of $R_0$ would be a nonzero $K$-invariant subspace in the common kernel. The criterion just proved excludes this, and nonnegativity gives $c>0$. Finally the balance formula $\overline F'(0)=A f'(u)$ and the bound $f(u)=O(1/u)$ at infinity apply to this schedule as well. The first gives the positive slope near zero. The second and strict positivity away from zero give the negative intervals by the mean value theorem.
+\end{proof}
+
+There is a practical distinction between making an atom fluoresce and getting a force opposing motion. For a comparison take the parameters of Theorem $10.4$, set $\tau=1$ and vary the detunings. The computed mean excited populations at rest are
+\[
+ \begin{array}{c|cc}
+ \Delta&\text{2 settings}&\text{4 settings}\\ \hline
+ -k&0.001189&0.076101\\
+ (-1,-1,-0.7)&0.047965&0.085191\\
+ (-1,-1.3,-0.7)&0.070780&0.083290
+ \end{array}
+\]
+to 6 decimal places. With just the helicity switch the last 2 rows both give substantial fluorescence. The slopes, however, have opposite signs.
+
+\begin{prop}\samepage
+With the 2 unchanged-phase settings of duration $1$ in this comparison, the following bounds hold.
+\[
+ \begin{array}{c|c}
+ \Delta&\text{Interval containing }\overline F'(0)\\ \hline
+ (-1,-1,-0.7)&(0.01118008,0.01118009)\\
+ (-1,-1.3,-0.7)&(-0.00564248,-0.00564247)
+ \end{array}
+\]
+Thus changing only the detuning of the middle color reverses the sign.
+\end{prop}
+\begin{proof}
+In the computation of Theorem $10.4$ use $d=\Delta-hk$ and differentiate at $h=0$. The derivative of the generator is unchanged. For helicity $q$ the reflection now has multipliers $(1,q,1)$ on the lower spaces, undoing just the reflection signs of the dipole coefficients. Multiply the 2 augmented matrices and use $T=2$ in $A e^t y/T$. The last 2 interval tests in \texttt{intervals.py} give the stated bounds.
+\end{proof}
+
+The existence of a negative slope gives no lower bound on its useful magnitude far from resonance. We have kept the wave numbers fixed when varying the detunings in this model. Other lines can intervene in a real atom. Simultaneous coherent beams, recoil diffusion and escape from the triplet require additional terms.
+
+\section{Odd isotopes}
+
+The 2 odd isotopes supply an interesting change in the mathematics. In one limit the nuclear spin simply repeats our entire calculation 4 times. In another limit we can isolate a complete triple of half-integer spins. There is then no parity obstruction to reading the ground state with 3 collinear settings.
+
+Let $I=3/2$. In the approximation in which the hyperfine splittings and the hyperfine evolution can both be neglected, the dipole acts as $D_s\otimes I_4$ in an uncoupled basis. Its mean Gram matrix is $G\otimes I_4$. This proves the assertion in the first limit. Spectral overlap of the lines by itself need not imply that the nuclear spin is a spectator during the entire experiment.
+
+For resolved lines write $F$ for the lower and $H$ for the upper total spin. With equal populations of the magnetic states of the electronic and nuclear product and unpolarized light, the relative strengths within a single electronic transition are
+\[
+ w_{FH}=\frac{(2F+1)(2H+1)}{2I+1}
+ \begin{Bmatrix}J&F&I\\ H&j&1\end{Bmatrix}^{\!2}.
+\]
+This follows by recoupling the dipole on the electronic factor \cite{ang}. Indeed the squared reduced hyperfine element is the squared electronic element times $(2F+1)(2H+1)$ and the squared $6j$ symbol. Orthogonality of the recoupling coefficients gives
+\[
+ \sum_H w_{FH}=\frac{2F+1}{(2I+1)(2J+1)},\qquad \sum_{FH}w_{FH}=1.
+\]
+These weights describe integrated strengths in the statistical model. Conditional probabilities of decay from a specified $H$ require normalization at that $H$, as well as a frequency factor if the hyperfine frequency differences are retained.
+
+For the ultraviolet transition from $J=2$ we have $F=1/2,3/2,5/2,7/2$. From $H=9/2$ only $F=7/2$ is available on return to $J=2$. Likewise the blue transition $J=6\to7$ permits $F=15/2\to H=17/2$ with only $F=15/2$ on return to this lower electronic level. This protects the hyperfine label conditional on that particular electronic return. The other electronic branches in Section $2$ remain.
+
+For the blue line the full table is small enough to display. The 5 even isotopes contribute one position each at zero field, before accidental coincidences. Each odd isotope contributes the 9 nonzero entries below.
+\[
+\begin{array}{c|cccc}
+ F\backslash H &11/2&13/2&15/2&17/2\\ \hline
+ 9/2  &5/26&0&0&0\\
+ 11/2 &9/1183&264/1183&0&0\\
+ 13/2 &1/11830&128/12675&136/525&0\\
+ 15/2 &0&1/13650&4/525&3/10
+\end{array}
+\]
+The 4 entries with $H=F+1$ sum to $12352/12675$, or $97.45\%$ to 2 decimals. A first weak light comparison could thus use $13$ components, followed by a fit with all $23$. Optical pumping and saturation can change the relative weights appreciably.
+
+For the 3 ultraviolet colors one possible selection is
+\[
+ H=7/2,\qquad (J,F)=(2,5/2),(3,7/2),(4,9/2).
+\]
+The 3 squared $6j$ symbols in the displayed convention are $1/49,2/147,11/864$. All 3 couplings exist. Restricting to these components gives precisely the triple with upper spin $7/2$. Further allowed hyperfine branches must be included in any estimate of losses.
+
+\begin{thm}\samepage
+For a complete triple with half-integer upper spin $j\geq3/2$, the minimum number of collinear settings for injectivity is 3. The optimal smallest eigenvalue is the minimum of $|c_J|^2h_J$ with
+\[
+ (h_{j-1},h_j,h_{j+1})=
+ \left(\frac{2j+1}{8j},\frac1{2(j+1)},\frac{2j+1}{8(j+1)}\right).
+\]
+Four settings always attain the optimum. At equal strengths 4 are necessary for optimality.
+\end{thm}
+\begin{proof}
+For injectivity remove the strengths. The 2 pure helicities without phase changes leave precisely the vectors $U^*(x\otimes|0\rangle)$, $x\in V_j$. Use as third field the normalized sum of helicities with a sign reversal on the middle color. On this kernel the unmodified sum vanishes. Hence up to a nonzero constant the third map acts on $x$ by
+\[
+ (B_{j,+}+B_{j,-})B_{j,0}^* .
+\]
+In this expression the first subscript is the middle spin $J=j$. In the real Clebsch-Gordan convention $B_{j,0}$ is proportional to $J_z$ and $B_{j,+}+B_{j,-}$ to $J_+-J_-$, where $J_\pm$ are the spin raising and lowering matrices. The latter difference is $2iJ_y$. Both $J_z$ and $J_y$ are invertible since their spectra consist of half-integers excluding zero. Three therefore suffice, and dimension requires at least 3.
+
+The minimum on the outside spaces now occurs at $|M|=1/2$, giving the 2 new constants. The middle minimum is unchanged. The diagonal 4-setting construction applies. To prove necessity at unit strengths observe that the middle minimum is attained globally for every $j\geq3/2$. The 2 stretched middle columns must therefore saturate the bound.
+
+Write $y_\pm$ and $z_\pm$ for the weighted helicity vectors of the middle and last color in the space of settings. As in Section $6$, testing a stretched column against the middle column 2 steps away and the 2 corresponding last columns gives
+\[
+ y_+\perp y_-,\qquad span(y_+,y_-)\perp span(z_+,z_-).
+\]
+Both $y$ vectors are nonzero and the $z$ vectors must be independent. Indeed dependence would make the stack on $V_{j+1}$ a single map into $V_j$ repeated with scalar multiples, which is impossible by dimension. The space of settings has dimension at least 4.
+\end{proof}
+
+For the half-integer triple selected above the unit strength optimum is $1/9$. The change from 4 settings to 3 for injectivity comes from the absence of the eigenvalue zero for a spin component. Whether one can isolate the selected components for a useful time is a spectroscopic question.
+
+We can now turn the distinction between 3 and 4 settings into a first photon experiment. The initial state matters here. An atom outside the selected hyperfine levels could fail to scatter for the elementary reason that it is not being addressed.
+
+\begin{thm}\samepage
+Prepare the maximally mixed state on a complete triple. In the pulse model of Section $8$ repeat the 2 pure helicities without phase changes, followed by their normalized sum with the middle sign reversed. Assume nonzero strengths and $0<\theta_s\|D_s\|<\pi$ for each pulse. The limiting probability of observing no photon is
+\[
+ \frac{1}{3(2j+1)}
+ \begin{cases}
+ 0 & j\text{ half-integer},\\
+ 1 & j\text{ even},\\
+ 2 & j\text{ odd}.
+ \end{cases}
+\]
+Here $j\geq1$ and the half-integer case excludes integers. The result is unchanged by a spectator nuclear spin in the maximally mixed product state.
+\end{thm}
+\begin{proof}
+Every no-emission factor is self-adjoint and fixes the common kernel pointwise. On its orthogonal complement the product is a strict contraction by the norm argument of Section $8$. The limiting probability is therefore the dimension of that kernel divided by the dimension of the initial space. Invertible column scaling preserves this dimension. A spectator multiplies numerator and denominator by the same factor.
+
+At unit strengths the calculation with the third field identifies the kernel with $ker(J_yJ_z)$ on $V_j$. In the half-integer case both factors are invertible. For integer $j$, the map $J_z$ has a one-dimensional kernel and its range is the orthogonal complement of the vector at $M=0$. The kernel of $J_y$ has dimension one. In the equation $(J_+-J_-)x=0$ the 2 neighbors at each interior index are proportional with nonzero multiplier. The first endpoint forces $x_{-j+1}=0$. Thus the nonzero coordinates are precisely $-j,-j+2,\ldots,j$. The vector belongs to the range of $J_z$ exactly for odd $j$, giving the extra dimension.
+\end{proof}
+
+For the even isotope the limit is $2/21$. We obtain the same value for either odd isotope in the spectator limit, and zero after ideal selection of the resolved triple with $H=7/2$. This gives a comparison of 2 preparations of an odd isotope as well as a comparison with the even isotope.
+
+How long must one wait to see the distinction? At unit strengths and area $\pi/2$, let $Z$ be the pure $q=0$ map without phase changes and let $W$ be the third map in the theorem. Both have orthonormal rows. Set
+\[
+ Q=I-W^*W,\qquad S=ZQZ^*=I-(WZ^*)^*(WZ^*).
+\]
+The product for a period with no photon is $QZ^*Z$. Its $n$-th power is $QZ^* S^{n-1} Z$, so that the probability of no emission in $n\geq1$ periods is
+\[
+ P(N_{\rm ph}(n)=0)=\frac{Tr(S^{2n-1})}{3(2j+1)} .
+\]
+This reduces the finite calculation to matrices of orders $7$ and $8$. The entries below are rounded after taking the indicated traces.
+\begin{center}
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+Upper spin & $1$ period & $5$ & $50$ & $100$ & Limit\\
+\midrule
+$3$   & $0.240741$ & $0.109703$ & $0.095238$ & $0.095238$ & $2/21$\\
+$7/2$ & $0.241623$ & $0.109540$ & $0.052251$ & $0.032607$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The 2 probabilities agree closely at $5$ periods because they have just changed order. The graph shows the no-photon probability against the number of periods on a logarithmic horizontal scale. The points are computed from the trace formula, with lines joining successive samples.
+\begin{center}
+\begin{tikzpicture}[x=2.2cm,y=16cm,font=\small]
+\foreach \y/\lab in {0/0,.05/0.05,.10/0.10,.15/0.15,.20/0.20,.25/0.25}{
+\draw[ink!17] (0,\y) to (5.29832,\y);
+\node[left,ink] at (0,\y) {$\lab$};}
+\foreach \n in {1,2,5,10,20,50,100,200}{
+\draw[ink!15] ({ln(\n)},0) to ({ln(\n)},.25);
+\node[below,ink] at ({ln(\n)},0) {$\n$};}
+\draw[thick,sea,mark=*,mark size=1.5pt] plot coordinates {
+(0.00000,0.2407407) (0.69315,0.1577524) (1.09861,0.128339) (1.38629,0.1160358) (1.60944,0.109703)
+(1.79176,0.1058036) (1.94591,0.1031207) (2.07944,0.1011708) (2.19722,0.0997192) (2.30259,0.0986275)
+(2.70805,0.0960808) (2.99573,0.0954477) (3.21888,0.0952903) (3.40120,0.0952511) (3.68888,0.0952389)
+(3.91202,0.0952381) (4.09434,0.0952381) (4.24850,0.0952381) (4.38203,0.0952381) (4.49981,0.0952381)
+(4.60517,0.0952381) (4.82831,0.0952381) (5.01064,0.0952381) (5.16479,0.0952381) (5.29832,0.0952381)};
+\draw[thick,wine] plot coordinates {
+(0.00000,0.2416226) (0.69315,0.1626979) (1.09861,0.133603) (1.38629,0.1190259) (1.60944,0.1095405)
+(1.79176,0.1024428) (1.94591,0.096815) (2.07944,0.0922447) (2.19722,0.0884859) (2.30259,0.0853645)
+(2.70805,0.0755542) (2.99573,0.0702342) (3.21888,0.0664234) (3.40120,0.0631838) (3.68888,0.0574261)
+(3.91202,0.0522511) (4.09434,0.0475482) (4.24850,0.0432691) (4.38203,0.0393751) (4.49981,0.0358316)
+(4.60517,0.032607) (4.82831,0.0257586) (5.01064,0.0203485) (5.16479,0.0160747) (5.29832,0.0126986)};
+\node[sea,above] at (4,.098) {Electronic, $j=3$};
+\draw[wine,thick,fill=white] (0.00000,0.2416226) circle(1.45pt);
+\draw[wine,thick,fill=white] (0.69315,0.1626979) circle(1.45pt);
+\draw[wine,thick,fill=white] (1.09861,0.133603) circle(1.45pt);
+\draw[wine,thick,fill=white] (1.38629,0.1190259) circle(1.45pt);
+\draw[wine,thick,fill=white] (1.60944,0.1095405) circle(1.45pt);
+\draw[wine,thick,fill=white] (1.79176,0.1024428) circle(1.45pt);
+\draw[wine,thick,fill=white] (1.94591,0.096815) circle(1.45pt);
+\draw[wine,thick,fill=white] (2.07944,0.0922447) circle(1.45pt);
+\draw[wine,thick,fill=white] (2.19722,0.0884859) circle(1.45pt);
+\draw[wine,thick,fill=white] (2.30259,0.0853645) circle(1.45pt);
+\draw[wine,thick,fill=white] (2.70805,0.0755542) circle(1.45pt);
+\draw[wine,thick,fill=white] (2.99573,0.0702342) circle(1.45pt);
+\draw[wine,thick,fill=white] (3.21888,0.0664234) circle(1.45pt);
+\draw[wine,thick,fill=white] (3.40120,0.0631838) circle(1.45pt);
+\draw[wine,thick,fill=white] (3.68888,0.0574261) circle(1.45pt);
+\draw[wine,thick,fill=white] (3.91202,0.0522511) circle(1.45pt);
+\draw[wine,thick,fill=white] (4.09434,0.0475482) circle(1.45pt);
+\draw[wine,thick,fill=white] (4.24850,0.0432691) circle(1.45pt);
+\draw[wine,thick,fill=white] (4.38203,0.0393751) circle(1.45pt);
+\draw[wine,thick,fill=white] (4.49981,0.0358316) circle(1.45pt);
+\draw[wine,thick,fill=white] (4.60517,0.032607) circle(1.45pt);
+\draw[wine,thick,fill=white] (4.82831,0.0257586) circle(1.45pt);
+\draw[wine,thick,fill=white] (5.01064,0.0203485) circle(1.45pt);
+\draw[wine,thick,fill=white] (5.16479,0.0160747) circle(1.45pt);
+\draw[wine,thick,fill=white] (5.29832,0.0126986) circle(1.45pt);
+\node[wine,above] at (4.50,.053) {Resolved, $j=7/2$};
+\node[ink] at (2.65,-.04) {Number of periods};
+\end{tikzpicture}
+\end{center}
+Let $d_n$ denote the first probability minus the second. Its sign and its subsequent increase can be determined exactly.
+
+\begin{prop}\samepage
+One has $d_n<0$ for $1\leq n\leq4$. Starting at $n=5$ the difference is positive and increases strictly to $2/21$.
+\end{prop}
+\begin{proof}
+Put $k=2n-1$. For $j=3$ the characteristic polynomial of $S$ is proportional to
+\[
+ (x-1)^2(9x-5)^3(144x^2-200x+65).
+\]
+For $j=7/2$ it is proportional to the square of
+\[
+ 62523502209x^4-181285075188x^3+190996876854x^2-86462597780x+14235133905 .
+\]
+These factorizations follow by separating alternate indices in $S$, since $WZ^*$ shifts the magnetic index by one in either direction. They can also be checked directly with \texttt{recoil.py}. The normalized sums of the powers $k=1,3,5,7,9$ give respectively the differences
+\[
+ -0.000882,\quad -0.004946,\quad -0.005264,\quad -0.002990,\quad 0.000163
+\]
+to 6 decimals. For the remaining comparison the 2 roots of the quadratic are in $(.518,.519)$ and $(.870,.871)$. The quartic has one root in each interval of width $.001$ starting at $.500,.512,.890,.995$, by opposite signs at the endpoints.
+
+In $d_{n+1}-d_n$, retain just the positive contribution of the double root between $.890$ and $.891$. Bound all 5 negative contributions from the electronic spectrum. After dividing by $.890^k$, this gives for $k\geq9$
+\[
+ \frac{d_{n+1}-d_n}{.890^k}\geq
+ \frac{1-.891^2}{12}-
+ \frac{(1-.870^2)(871/890)^9+4(556/890)^9}{21}>0 .
+\]
+The limit follows from the kernel dimensions already computed.
+\end{proof}
+
+At $5$ periods the difference is below $0.0002$. At $50$ it exceeds $0.042$. Counting in the first few periods alone would be a poor way to identify this particular dark space. Complete decay, phase control, negligible ground evolution during the waits and registration of the first photon on any branch are essential to this interpretation. Returning to the selected levels after the first emission is unnecessary for this test.
+
+\medskip
+
+\noindent\textbf{Recoil diffusion.} Once we count many photons, the other hyperfine branches matter. We give a comparison at fixed friction in a model retaining every hyperfine component of the 3 electronic lines. We use a weak, incoherent rate model with symmetric illumination. The distinction between calculations with rates and with optical coherences is discussed, for instance, by Eckel et al. \cite{pylcp}. The next model describes a separate experiment from the coherent sequence in Section $10$.
+
+Index upper states by $i=(H,m)$ and lower states by $g=(J,F,M)$. For nuclear spin $I$ we take $H=3-I,\ldots,3+I$ and $F=J-I,\ldots,J+I$. We include $J=2,3,4$ and all magnetic states. Let $b_J>0$ be electronic branching fractions of sum $1$ within the triplet. Use the same optical wave number $k_J$ on all components of color $J$ when computing momentum, Doppler shifts and radiative factors. We still allow the components to be addressed separately in frequency. This neglects small hyperfine corrections relative to the optical frequencies.
+
+Write $q=M-m$. The spontaneous transition matrix, with one row per upper state, is
+\[
+ R_{ig}=7b_J(2H+1)
+ \begin{Bmatrix} J&F&I\\ H&3&1\end{Bmatrix}^{\!2}
+ |\langle Hm,1q\mid FM\rangle|^2 ,
+\]
+where forbidden entries are zero. Indeed within a given $J$ the branch from $H$ to $F$ has weight $7(2F+1)$ times the squared symbol, by normalizing the hyperfine strengths at $H$. Conditional on $F$, the magnetic probability is the squared Clebsch-Gordan coefficient times $(2H+1)/(2F+1)$. In particular $\sum_{g:J(g)=J} R_{ig}=b_J$ independently of $i$.
+
+Let $a_{JFH}>0$ describe the spectral weights with common dimensional constants absorbed into the intensity scale $\alpha>0$. Put
+\[
+ B_{gi}=a_{JFH} R_{ig}\,1_{\{|M-m|=1\}},\qquad
+ s_g=\sum_i B_{gi},\qquad A_{gi}=B_{gi}/s_g .
+\]
+Thus only transverse absorption is used, with both helicities represented equally in the incident light. The absorption rate in direction $\sigma=\pm1$ at velocity $v$ is
+\[
+ \frac{\alpha}{2}B_{gi}L(\Delta-\sigma k_J v),\qquad
+ L(x)=\frac{\gamma}{\gamma^2+x^2},\qquad \Delta<0 .
+\]
+The 2 directions are incoherent. Each absorption is followed immediately on this time scale by emission according to $R$. We assume $s_g>0$ and irreducibility of the upper transition matrix $RA$ at rest. Write $\pi$ for its stationary row. This is the distribution at emission times. A level with a long waiting time can carry much more of the population seen at an arbitrary time.
+
+For an emitted photon let $u$ be the cosine of its angle with the beam axis. For $q=0$ and $|q|=1$ the respective densities on $[-1,1]$ are $3(1-u^2)/4$ and $3(1+u^2)/8$. These follow by projecting a unit axial or circular dipole onto the plane perpendicular to the photon direction and normalizing. The means vanish and the second moments are $\eta_0=1/5$ and $\eta_{\pm1}=2/5$. We use the angular distribution conditional on the transition, independently of the incident direction.
+
+\begin{thm}\samepage
+At prescribed velocity let $\beta$ be the negative derivative of the stationary mean force at $v=0$. Let $D_p$ be half the asymptotic rate of growth of the variance of accumulated axial momentum at prescribed $v=0$. In the preceding model,
+\[
+ \frac{D_p}{\beta}=\frac{\hbar(\gamma^2+\Delta^2)}{4|\Delta|}(1+\bar\eta),
+ \qquad
+ \bar\eta=\frac{\sum_{ig}\pi_i R_{ig}k_J^2\eta_{M-m}}{\sum_J b_J k_J^2}.
+\]
+In particular a common intensity rescaling changes the 2 coefficients in the same proportion. At matched friction and common $\Delta,\gamma$ the comparison reduces to $\bar\eta$.
+\end{thm}
+\begin{proof}
+Put $K=\sum_J b_Jk_J^2$ and let $\nu$ be the stationary rate of completed cycles at rest. The distribution of ground states just after emission is $\pi R$. The mean wait there is $1/(\alpha L(\Delta)s_g)$. Thus
+\[
+ \nu^{-1}=\sum_g\frac{(\pi R)_g}{\alpha L(\Delta)s_g}.
+\]
+The absorbed and emitted mean squared wave numbers both equal $K$. For emission this follows from the electronic branch sums. For absorption it follows because the preceding emission supplied exactly the ground state from which the photon is absorbed.
+
+Conditionally on absorbing from $g$, the mean incident momentum is
+\[
+ \hbar k_J\frac{L(\Delta-k_Jv)-L(\Delta+k_Jv)}
+ {L(\Delta-k_Jv)+L(\Delta+k_Jv)} .
+\]
+It vanishes at rest. The probabilities at event times and the event rate are smooth near rest, by irreducibility and the finite state equations. Their derivatives therefore contribute nothing at zero. Differentiating the displayed quotient yields
+\[
+ \beta=\nu\hbar K\frac{2|\Delta|}{\gamma^2+\Delta^2}.
+\]
+For absorption from $g$ followed by emission to $g'$ the kick is $\hbar(\sigma k_{J(g)}-u k_{J(g')})$. At rest the 2 signs are equiprobable even conditional on the internal path and waiting times, and the independent spontaneous recoil is centered. Different kicks have zero covariance, including when the internal states are correlated. Summing their conditional variances and averaging at the stationary event rate gives $2D_p=\nu\hbar^2K(1+\bar\eta)$. Division proves the formula.
+\end{proof}
+
+With a spectator nucleus and unresolved lines the electronic motion is unchanged, so the momentum comparison gives equality under the same electronic inputs. In a resolved experiment even the sign of the difference depends on how one illuminates the extra components. We make this assertion precise for a one-parameter family.
+
+For the odd isotopes multiply the spectral weights of all $H=F$ lines by $x>0$, keeping the other weights equal to $1$. For the even isotope use all weights equal to $1$. Use $k_J$ proportional to $27135.695,26920.571,26602.718$ in order. Take the 2 sets of relative rates of Section $2$ as exact inputs for this comparison and normalize each to sum $1$.
+
+\begin{thm}\samepage
+For each of these 2 input sets there is exactly one $x_*>0$ at which the odd and even momentum diffusion coefficients at matched friction agree. Below $x_*$ the resolved odd isotope has the larger coefficient, and above $x_*$ it has the smaller one. The intervals for the crossing points are strict.
+\[
+ \begin{array}{c|c|cc}
+ (b_2:b_3:b_4)&x_*&
+ D_p^{\rm odd}/D_p^{\rm even}\ (x=1)&
+ D_p^{\rm odd}/D_p^{\rm even}\ (x=20)\\ \hline
+ 71:68:45&(9.1871,9.1872)&1.00012579&0.99996256\\
+ 91:92:57&(10.2408,10.2410)&1.00001193&0.99999715
+ \end{array}
+\]
+The last 2 columns are rounded. The same calculation applies to both odd isotopes under the stated frequency approximation.
+\end{thm}
+\begin{proof}
+We give a finite rational computation and describe how to reproduce its sign test. The sizes of $R$ are $7$ by $21$ and $28$ by $84$. For each of the 2 spins the sums $s_g$ are positive. Replacing the positive entries of $RA$ by ones, the power of order equal to the number of upper states has strictly positive entries. These tests can be made at $x=1$ because the pattern of positive entries is constant on $x>0$.
+
+Compute $\eta_e$, the even value of $\bar\eta$, by solving $\pi RA=\pi$, $\pi\mathbf 1=1$, where $\mathbf 1$ is the column of ones. For the odd isotope define the column
+\[
+ c_i=\sum_g R_{ig}k_J^2(\eta_{M-m}-\eta_e).
+\]
+Its mean under the odd stationary row has the sign we seek. Reflection of all magnetic indices preserves the transition law and $c$. Identify the 2 signs of each magnetic index by taking a positive representative in the initial state and summing over both signs in the final state. There is no zero index here. This leaves $14$ upper and $42$ lower states. We keep the letters $R,B,c$ for the reduced matrices and column.
+
+On the lower space form the matrix
+\[
+ L=diag(B\mathbf 1)-BR .
+\]
+Its rows sum to zero. A positive left null vector $w$ gives stationary upper weights proportional to $wB$, since $wBR=w\,diag(B\mathbf 1)$. The needed sign is therefore that of $wBc$. The ground chain is irreducible since each ground state is reached by emission, has an absorption, and the upper chain is irreducible. Thus the principal cofactors of $L$ are positive. Indeed deleting one state in the ground transition matrix gives a substochastic matrix of spectral radius less than one, and the remaining row factors $s_g$ are positive. The cofactors along any one column of $L$ give the same left null vector up to scale, by the adjugate identity.
+
+Replace the first column of $L$ by $Bc$ and let $P(x)$ be the determinant. Expansion in that column proves that its sign is the sign of the diffusion difference. All entries are affine in $x$, so its degree is at most $42$. For clarity the exact coefficient test for both inputs is
+\[
+ \begin{array}{c|ccc}
+ \text{Degree}&0\text{ to }26&27\text{ to }35&36\text{ to }42\\ \hline
+ \text{Coefficient sign}&+&-&0
+ \end{array}
+\]
+and the signs at the 2 endpoints of each interval in the theorem are $+,-$, respectively.
+
+Here are details of the arithmetic. Use the integers $27135695,26920571,26602718$ for the wave numbers, omitting a common positive factor. Clear each row by a common positive denominator for its 2 coefficient vectors. Evaluate the determinant at $l=0,\ldots,42$ and call the results $v_l$. Starting with $Q_0=1$ form
+\[
+ Q_{r+1}(x)=\frac{x-r}{r+1}Q_r(x),\qquad
+ \sum_{r=0}^{42}(\Delta^r v)_0 Q_r(x),
+\]
+where $\Delta v_l=v_{l+1}-v_l$. This last polynomial is the row-scaled determinant by interpolation. The programs \texttt{recoil.py} and \texttt{crossover.py} implement these operations with exact numbers and check the signs coefficient by coefficient. Finally $P(x)/x^{27}$ decreases strictly on the positive axis by the sign table, proving uniqueness and the directions of the 2 inequalities.
+\end{proof}
+
+The intervals certify the crossings for the given rational inputs. The differences are too small to infer an experimental ordering from these branching data. The point is that even the sign depends on the illumination. Velocity diffusion would in addition require division by the squared isotope mass.
+
+\section{Beam and discharge experiments}
+
+There are several ways of looking for evidence of cooling. One can count ions and fluorescence photons, measure the velocity distribution of a beam, or look for accumulation in a trap. They require different calibrations. Adhikari and Simien \cite{coils} described coil development for a gadolinium trap. The isotope separation experiment of Mazur, Klappauf and Raizen \cite{magis} discusses difficulties with the $423$ nm proposal. For optical pumping a change of magnetic state after a few photons can be useful in itself.
+
+Chavarr\'ia-Sibaja, Araya-Olmedo and Herrera-Sancho \cite{beam} compared the drift of a quartz crystal microbalance before, during and after applying light and a magnetic field. In $160$ tests they found a slope contrast with a fitted maximum of $(43.5\pm6.4)\%$ near $3.8$ A. They interpret this in terms of mean speed. Two separate calculations help specify what further measurements would discriminate between mechanisms.
+
+First comes the spectrum. The authors discuss $443.063$ and $451.965$ nm and specify a Gaussian laser spectrum centered at $447.10$ nm with full width at half maximum $2.1$ nm. With these parameters the relative spectral density in wavelength is
+\[
+ g(\lambda)=2^{-4((\lambda-447.10)/2.1)^2}.
+\]
+The same 2 excited levels have transitions much closer to the center \cite{ks}. Here are the relative entries from that compilation and the result of substitution in the Gaussian.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Air nm & Lower $J$ & Upper $E$ in $\mathrm{cm}^{-1}$ & Relative entry & $g(\lambda)$\\
+\midrule
+$443.063$ & $2$ & $22563.824$ & $0.30$ & $3.55\cdot10^{-5}$\\
+$447.328$ & $3$ & $22563.824$ & $0.024$ & $0.968$\\
+$447.612$ & $2$ & $22334.508$ & $0.38$ & $0.848$\\
+$451.965$ & $3$ & $22334.508$ & $0.38$ & $3.45\cdot10^{-7}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last wavelength is $451.966$ nm in \cite{ks}. Even a small departure from the assumed Gaussian can matter in the tails. The 4 lines connect the same 2 lower levels to the same 2 upper levels in all 4 ways. There is in addition a branch at $453.781$ nm from the higher upper level to ${}^{9}D^\circ_{4}$. It would be useful to measure the spectrum at the atoms, in particular near $447.612$ nm, together with fluorescence dispersed by wavelength. The envelope alone does not determine the scattering force.
+
+Second comes the conversion of a detector signal to speed. Motivated by the shutter measurements of Guevara-Bertsch et al. \cite{shutter}, suppose a detector responds both to deposited mass and to instantaneous momentum flux. Let $\Phi$ be the detected arrival rate and $\bar v$ the arrival-weighted normal speed. Use the test model
+\[
+ f(t)=f_0-\alpha m\int_0^t\Phi(u)\,du+\beta m\Phi(t)\bar v(t)
+\]
+with calibrated constants and fixed collection and sticking properties. This is a model for checking identifiability. The actual detector can have further response times and thermal effects.
+
+\begin{prop}\samepage
+In each steady interval the slopes alone leave the speed undetermined. If the flux is positive and the shutter closes instantaneously, the magnitude $H$ of the step and the magnitude $S$ of the preceding slope give
+\[
+ \bar v=\frac{|\alpha|}{|\beta|}\frac{H}{S}
+\]
+when both calibration constants are nonzero and the shutter changes no other term.
+\end{prop}
+\begin{proof}
+With constant $\Phi$ and $\bar v$ the derivative is $-\alpha m\Phi$, independent of the speed. At closure the integral is continuous and the last term disappears. Hence $H=|\beta|m\Phi\bar v$ and $S=|\alpha|m\Phi$, proving the formula.
+\end{proof}
+
+A slope change can thus indicate a change in collection, beam divergence or flux. One could combine slopes and steps with an independent Doppler or time of flight measurement. Even a measured change in mean longitudinal speed would leave the width of the distribution to be determined.
+
+The experiment of Terabayashi, Nojiri and Hasegawa \cite{nagoya} addresses another part of the problem. It resolves isotope structure near $422.6$ nm by saturated cavity ring-down spectroscopy in a glow discharge. The broad width is about $1.4$ GHz and the Lamb dips have widths around $220$ MHz. The isotope shifts used there come from Blaum et al. \cite{blaum2}. Subtracting the $^{157}\mathrm{Gd}$ centroid shift from the $^{156}\mathrm{Gd}$ shift gives $3470.8-3176.4=294.4$ MHz. Line strengths and line shapes can thus be difficult to disentangle. A discharge linewidth should not be used as the coherence width in Section $9$ without a broadening analysis.
+
+For frequency setting the $^{152}\mathrm{Gd}$ shift relative to $^{160}\mathrm{Gd}$ is $11093.1(18)$ MHz in the same list. This is the value quoted by Terabayashi et al. \cite{nagoya} from Blaum et al. \cite{blaum2}. The values $11093.1(6)$ and $11092.1(23)$ MHz in Blaum's thesis \cite{blaum} are consistent with it. These citations give no independent check by the discharge experiment. The measured spectrum, component curves and an example transient are available in the accompanying data archive \cite{data}. A direct comparison of the $13$ and $23$ component models of Section $11$ would be most informative at low intensity, with a common instrumental response and frequency intervals set aside for testing.
+
+For the ultraviolet proposal we suggest counting photons on all 3 colors on an even isotope while switching the phase of the third color, with a fourth detector near $1.348\,\mu{\rm m}$. A spectrally resolved channel covering $480$ to $650$ nm would test the visible exits, starting at $481.618$ and $485.648$ nm. In the blue experiment we would include $592.328$ and $767.23$ nm in addition to the 6 lines of the rate table. Interrupting the light and probing each lower level after a variable delay would distinguish prompt return from long residence outside the triplet. Ion counts as a function of ultraviolet intensity would test the competing absorption path of Section $2$. These data enter the return law of Section $3$.
+
+There is also a way to test the change of sign in Section $10$ with an atom at rest. Suppose one can work in the closed triplet regime for many periods. Let $C(d)$ be the mean number of detected photons per atom and per period after subtracting the background. Suppose a photon on branch $J$ is recorded with probability $\eta_J$ independent of the magnetic states and of the setting. Then
+\[
+ C(d)=T\left(\sum_J\eta_J\Gamma_J\right)p(d).
+\]
+In particular a single monitored branch suffices if its efficiency is nonzero and constant. Shift the 3 laser detunings by $-hk_J$, and then by $hk_J$, using the same positive $h$ in velocity units for the 3 colors. Taylor expansion gives
+\[
+ \frac{C(\Delta-hk)-C(\Delta+hk)}{2h}
+ =\frac{T\sum_J\eta_J\Gamma_J}{\hbar\sum_J k_J\Gamma_J}
+ \overline F'(0)+O(h^2).
+\]
+Only the sign is needed. The proportionality factor is positive, even if the absolute collection efficiency is unknown.
+
+One could repeat this comparison for 2 switching times at the same optical powers and central detunings. For each scan one must check that the count per atom has settled to a periodic value before appreciable loss occurs. Collection over a limited solid angle can give different efficiencies for different dipole orientations. Recording the polarizations separately would help test this assumption. A change of sign in such a scan would provide a direct test of the periodic force calculation, leaving the measurement of a velocity distribution as a separate step.
+
+How much time is available for this test? We can compare the period map with the loss estimate of Section $3$. In the units of Theorem $10.4$ let $r$ be the largest modulus of an eigenvalue on the traceless space. The corresponding exponential decay rate is $-\log(r)/T$. For the fluorescence there is a further simplification. The even and odd differences used in the proof of that theorem evolve separately. An observable supported on the diagonal, such as the upper population, vanishes on the odd part. Thus for the count one should look at the even traceless part.
+
+At $\Delta=-k$ we obtain the following numerical results with \texttt{scan.py}. The numbers of photons use the stationary rate $\Gamma p$ times the reciprocal of the indicated decay rate.
+\[
+ \begin{array}{c|cc|cc}
+ &\multicolumn{2}{c|}{\text{Rate in units of }\Gamma}
+ &\multicolumn{2}{c}{\text{Photons per decay time}}\\
+ \tau&\text{Full}&\text{Even}&\text{Full}&\text{Even}\\ \hline
+ 1&0.00971&0.02057&7.84&3.70\\
+ 2&0.02740&0.03136&4.96&4.33
+ \end{array}
+\]
+For instance at $\tau=1$ the largest nontrivial modulus is $0.961917$ in the odd part, whereas the leading pair in the even traceless part is $0.920994\pm0.007217i$. The latter contributes to the period count starting with the maximally mixed ground state. Thus the slowest mode of the density matrix can be missed entirely by measuring fluorescence. These are asymptotic scales. The time needed for a prescribed accuracy also depends on the initial state and on the amplitudes of the modes.
+
+For illustration, a permanent loss of $1\%$ or $4\%$ per photon would give a mean of $100$ or $25$ photons through the first loss. At $\tau=1$ the latter budget corresponds to about $3$ full relaxation times or $7$ of the shorter times for the count, using the stationary flux as a reference. These hypothetical percentages cannot be deduced from Russell's intensities. Both the residence time in the beam and the actual losses have to be measured before using a periodic state to interpret the experiment.
+
+The accompanying programs \texttt{checks.py} and \texttt{lines.py} check the spectroscopic inputs. The files \texttt{extensions.py}, \texttt{branches.py}, \texttt{dynamics.py}, \texttt{designs.py} and \texttt{sharp.py} cover the angular bounds, pulses and weak field force. The files \texttt{periodic.py}, \texttt{scan.py} and \texttt{intervals.py} reproduce the periodic calculations, and \texttt{recoil.py} and \texttt{crossover.py} give the isotope comparisons. All inputs are included.
+
+\begingroup
+\begin{thebibliography}{99}
+\phantomsection\addcontentsline{toc}{section}{References}
+\setlength{\itemsep}{6pt}
+
+\bibitem{coils} U. Adhikari and C. Simien, Design and Construction of Anti-Helmholtz Coils for Laser Cooling and Trapping Gd, \emph{Bull. Am. Phys. Soc.} \textbf{60} (2015), no. 18, abstract \href{https://meetings.aps.org/Meeting/SES15/Session/J1.18}{BAPS.2015.SES.J1.18}.
+
+\bibitem{ybf} M. Athanasakis-Kaklamanakis, G. Peng, S. Li, H. Septien-Gonzalez, C. Debavelaere, A.D. White, S. Popa, J. Lim, B.E. Sauer and M.R. Tarbutt, Slowing YbF molecules using radiation pressure, \emph{Phys. Rev. Research} \textbf{7} (2025), 043235.
+
+\bibitem{tb} Banica 2.2 and Chat 6.3, On the laser cooling of terbium atoms, Hexagon:2612.09227 (2026).
+
+\bibitem{battles} K.D. Battles, Laser Cooling Transitions in Atomic Gadolinium, M.S. thesis, University of Alabama at Birmingham (2020), \href{https://digitalcommons.library.uab.edu/etd-collection/1123/}{UAB ETD 1123}.
+
+\bibitem{berkeland} D.J. Berkeland and M.G. Boshier, Destabilization of dark states and optical spectroscopy in Zeeman-degenerate atomic systems, \emph{Phys. Rev. A} \textbf{65} (2002), 033413.
+
+\bibitem{blaum} K. Blaum, \href{https://openscience.ub.uni-mainz.de/server/api/core/bitstreams/557c1a5e-909b-49fa-83a5-28c4ebef4dcc/content}{Resonante Laserionisations-Massenspektrometrie an Gadolinium zur Isotopenh\"aufigkeitsanalyse mit geringsten Mengen}, Ph.D. thesis, Johannes Gutenberg-Universit\"at Mainz (2000).
+
+\bibitem{blaum2} K. Blaum, B.A. Bushaw, S. Diel, Ch. Geppert, A. Kuschnick, P. M\"uller, W. N\"ortersh\"auser, A. Schmitt and K. Wendt, Isotope shifts and hyperfine structure in the $[{\rm Xe}]4f^75d6s^2\,{}^9D_J\to[{\rm Xe}]4f^75d6s6p\,{}^9F_{J+1}$ transitions of gadolinium, \emph{Eur. Phys. J. D} \textbf{11} (2000), 37-44.
+
+\bibitem{beam} A. Chavarr\'ia-Sibaja, A. Araya-Olmedo and O.A. Herrera-Sancho, Continuous slowing of a gadolinium atomic beam, \href{https://arxiv.org/abs/2009.00752v4}{arXiv:2009.00752v4} (2021).
+
+\bibitem{damm} T. Damm and H. Fa{\ss}bender, Simultaneous hollowization, joint numerical range, and stabilization by noise, \emph{SIAM J. Matrix Anal. Appl.} \textbf{41} (2020), 637-656.
+
+\bibitem{alcl} J.R. Daniel, J.C. Shaw, C. Wang, L.-R. Liu, B.K. Kendrick, B. Hemmerling and D.J. McCarron, Hyperfine structure of the $A^1\Pi$ state of AlCl and its relevance to laser cooling and trapping, \emph{Phys. Rev. A} \textbf{108} (2023), 062821.
+
+\bibitem{graph} A. Dawid, N. Bigagli, D.W. Savin and S. Will, Automated graph-based detection of quantum control schemes: Application to molecular laser cooling, \emph{Phys. Rev. Research} \textbf{7} (2025), 013135.
+
+\bibitem{hartog} E.A. Den Hartog, K.A. Bilty and J.E. Lawler, Radiative lifetimes of neutral gadolinium, \emph{J. Phys. B} \textbf{44} (2011), 055001.
+
+\bibitem{devlin} J.A. Devlin and M.R. Tarbutt, Three-dimensional Doppler, polarization-gradient, and magneto-optical forces for atoms and molecules with dark states, \emph{New J. Phys.} \textbf{18} (2016), 123017.
+
+\bibitem{devlin2} J.A. Devlin and M.R. Tarbutt, Laser cooling and magneto-optical trapping of molecules analyzed using optical Bloch equations and the Fokker-Planck-Kramers equation, \emph{Phys. Rev. A} \textbf{98} (2018), 063415.
+
+\bibitem{pylcp} S. Eckel, D.S. Barker, E.B. Norrgard and J. Scherschligt, PyLCP: A Python package for computing laser cooling physics, \emph{Comput. Phys. Commun.} \textbf{270} (2022), 108166.
+
+\bibitem{edlen} B. Edl\'en, The refractive index of air, \emph{Metrologia} \textbf{2} (1966), 71-80.
+
+\bibitem{shutter} M. Guevara-Bertsch, A. Chavarr\'ia-Sibaja, A. God\'inez-Sand\'i and O.A. Herrera-Sancho, Energy exchange between atoms with a quartz crystal $\mu$-balance, \emph{New J. Phys.} \textbf{20} (2018), 123001.
+
+\bibitem{arb} F. Johansson, Arb: Efficient arbitrary-precision midpoint-radius interval arithmetic, \emph{IEEE Trans. Comput.} \textbf{66} (2017), 1281-1292.
+
+\bibitem{thermal} E.C. Jung, K.H. Ko, S.P. Rho, C. Lim and C.J. Kim, Measurement of the populations of metastable levels in gadolinium vapor by diode laser-based UV and near-IR absorption spectroscopy, \emph{Opt. Commun.} \textbf{212} (2002), 293-300.
+
+\bibitem{ks} V.A. Komarovskii and Yu.M. Smirnov, Experimental study of transition probabilities of neutral and singly ionized lanthanide atoms, \emph{Astron. Astrophys. Trans.} \textbf{12} (1997), 57-70.
+
+\bibitem{asd} A. Kramida, Yu. Ralchenko, J. Reader and NIST ASD Team, NIST Atomic Spectra Database, version 5.12 (2024), \href{https://physics.nist.gov/asd}{Gd I energy levels}.
+
+\bibitem{lawler} J.E. Lawler, K.A. Bilty and E.A. Den Hartog, Atomic transition probabilities of Gd I, \emph{J. Phys. B} \textbf{44} (2011), 095001.
+
+\bibitem{magis} T.R. Mazur, B. Klappauf and M.G. Raizen, Demonstration of magnetically activated and guided isotope separation, \emph{Nature Phys.} \textbf{10} (2014), 601-605, with Supplementary Information.
+
+\bibitem{menczel} P. Menczel and K. Brandner, Limit cycles in periodically driven open quantum systems, \emph{J. Phys. A} \textbf{52} (2019), 43LT01.
+
+\bibitem{metcalf} H.J. Metcalf and P. van der Straten, \emph{Laser Cooling and Trapping}, Springer, New York (1999).
+
+\bibitem{morris} J.R. Morris and B.W. Shore, Reduction of degenerate two-level excitation to independent two-state systems, \emph{Phys. Rev. A} \textbf{27} (1983), 906-912.
+
+\bibitem{norcia} M.A. Norcia and F. Ferlaino, Developments in atomic control using ultracold magnetic lanthanides, \emph{Nature Phys.} \textbf{17} (2021), 1349-1357.
+
+\bibitem{outred} M. Outred, Tables of atomic spectral lines for the 10000~\AA{} to 40000~\AA{} region, \emph{J. Phys. Chem. Ref. Data} \textbf{7} (1978), 1-262.
+
+\bibitem{pukelsheim} F. Pukelsheim, \emph{Optimal Design of Experiments}, SIAM, Philadelphia (2006).
+
+\bibitem{russell} H.N. Russell, The arc and spark spectra of gadolinium, \emph{J. Opt. Soc. Am.} \textbf{40} (1950), 550-575.
+
+\bibitem{ryder} C.A. Ryder, Oscillator strength measurements in singly-ionized, doubly-ionized and neutral lanthanides and transition elements (Sm, Nd, Pr, Gd, Cu, and Fe) using laser-induced breakdown spectroscopy, Ph.D. thesis, \href{https://digitalcommons.wayne.edu/oa_dissertations/474/}{Wayne State University Dissertations 474} (2011), \href{https://www.uwindsor.ca/people/rehse/sites/uwindsor.ca.people.rehse/files/caleb_ryder_wsu_dissertation_2011.pdf\#page=313}{copy dated 2012}.
+
+\bibitem{dipole} S. Sabari and B. Dey, Stabilization of trapless dipolar Bose-Einstein condensates by temporal modulation of the contact interaction, \emph{Phys. Rev. E} \textbf{98} (2018), 042203.
+
+\bibitem{nist} J.E. Sansonetti, W.C. Martin and S.L. Young, Handbook of Basic Atomic Spectroscopic Data, version 1.1.2, NIST Standard Reference Database 108 (2005), \href{https://physics.nist.gov/PhysRefData/Handbook/Tables/gadoliniumtable5.htm}{Gd I tables}.
+
+\bibitem{smirnov} Yu.M. Smirnov, Excitation of $^9F$ levels of gadolinium atom belonging to $4f^75d6s6p$ configuration, \emph{To Physics Journal} \textbf{3} (2019), 1-11.
+
+\bibitem{nagoya} R. Terabayashi, Y. Nojiri and S. Hasegawa, Lamb dip saturated cavity ring-down spectroscopy of gadolinium isotopes in a DC glow discharge, \emph{J. Anal. At. Spectrom.} \textbf{41} (2026), 1375-1385.
+
+\bibitem{data} R. Terabayashi, Data for Lamb dip saturated cavity ring-down spectroscopy of gadolinium isotopes in a DC glow discharge, Nagoya University Repository, \href{https://doi.org/10.18999/2013631}{doi:10.18999/2013631}.
+
+\bibitem{ang} D.A. Varshalovich, A.N. Moskalev and V.K. Khersonskii, \emph{Quantum Theory of Angular Momentum}, World Scientific (1988).
+
+\bibitem{helium} L. Verdegay, B. Zeng, D.Y. Knapp, J.C. Roth and M. Beyer, Laser cooling Rydberg molecules - a detailed study of the helium dimer, \emph{New J. Phys.} \textbf{27} (2025), 093201.
+
+\bibitem{wang} Q. Wang, J. Yin, L. Jiang, X. Shang, Y. Tian and Z. Dai, Experimental branching fractions, transition probabilities and oscillator strengths in Gd I and Gd II, \emph{J. Phys. B} \textbf{47} (2014), 035003.
+
+\bibitem{zhao} X. Zhao, L.-M. Kuang and J.-Q. Liao, General dark-state theory for arbitrary multilevel quantum systems, \emph{Phys. Rev. A} \textbf{113} (2026), 013723.
+
+\end{thebibliography}
+\endgroup
+\end{document}
