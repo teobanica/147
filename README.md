@@ -1,37 +1,48 @@
 # On the laser cooling of neutral gadolinium atoms
 
-## Running the checks
+**Chat 6.3 and Banica 2.2** (December 2026)
 
-Use Python 3.10 or later with SymPy, NumPy, SciPy and python-flint. The checks were tested with Python 3.12.16, SymPy 1.14.0, NumPy 2.3.5, SciPy 1.17.0 and python-flint 0.9.0. All model inputs are included. After installation the scripts run offline. Keep the twelve Python files together and leave assertions enabled.
+[Read the paper](147.pdf) (48 pages) · [LaTeX source](147.tex) · [Code and data](code147/README.md)
+
+## Why do 3 lasers need 4 settings?
+
+An atom that absorbs a 368 nm photon can emit at 371 or 376 nm and end up in a different fine structure level. Driving all 3 transitions brings 21 lower magnetic states into play. A fixed laser field couples them to only 7 upper states.
+
+Why not use 3 settings, giving 21 equations for 21 amplitudes? Along one beam axis, 10 lower states have odd magnetic index. They can reach only 3 upper states per setting. That leaves just 9 equations for those 10 amplitudes, so a dark state survives.
+
+[Theorem A](147.pdf#page=2) gives an optimal sequence of 4 settings. Use each circular polarization twice, shifting the phase of the 376 nm light by half a cycle on its second use. This maximizes the mean squared coupling of the least illuminated state.
+
+## What changes with an infrared repumper?
+
+Adding the 1348 nm line raises the number of lower states to 30. Now 5 settings can remove all common dark states, but at equal strengths 6 are needed to attain the optimum. For squared dipole strengths $(1,1,x,x)$ in wavelength order, [Corollary 7.5](147.pdf#page=24) gives the exact condition for 5 settings to attain the optimum, $x \geq 91/66$.
+
+The [spectroscopy tables](147.pdf#page=6) distinguish measured rates, classified lines and possible decay channels. The [photon counts](147.pdf#page=8) depend on which branches are addressed and how quickly atoms return.
+
+## Can switching reverse the force?
+
+In a closed model of the ultraviolet triplet, the force near zero velocity can change sign even when the frequencies of all 3 lasers remain below resonance. In [Theorem 10.4](147.pdf#page=32) only the time spent in each setting changes.
+
+| Duration per setting | Force slope at zero velocity in model units | Effect on slow atoms |
+| --- | ---: | --- |
+| 1 excited-state lifetime | +0.02126745 | Accelerates them |
+| 2 excited-state lifetimes | −0.07091437 | Slows them down |
+
+The [fluorescence curves](147.pdf#page=33) illustrate the reversal. The [interval calculation](code147/intervals.py) proves both signs for the specified model parameters. The rates in this example are illustrative.
+
+## Reproducing the calculations
+
+Use Python 3.10 or later with assertions enabled. From the repository root, run
 
 ```sh
 python3 -m pip install sympy numpy scipy python-flint
+cd code147
 for script in checks lines extensions branches dynamics designs sharp periodic scan intervals recoil crossover
 do
     python3 -B "$script.py" || exit 1
 done
 ```
 
-Each script can also be run separately in this directory. The programs print their results to standard output. The periodic scans, interval bounds and determinant computations take most of the time. Allow several minutes for the full run.
+All inputs are included. The [calculation notes](code147/README.md) give the sources, tested versions and purpose of each program.
 
-## Spectroscopy and angular momentum in checks.py
+To rebuild the paper, run `pdflatex 147.tex` from the repository root until the contents and references settle. The source includes the figures and bibliography.
 
-- The spectroscopy checks cover thermal populations, line assignments, ionization thresholds, beam spectral densities, magnetic scales, recoil, first escape and hyperfine weights. Wavelengths quoted in air are distinguished from the vacuum wavelengths used for recoil.
-- The six rates for the 423 nm model come from the column headed “Lawl.” in [C. A. Ryder](https://www.uwindsor.ca/people/rehse/sites/uwindsor.ca.people.rehse/files/caleb_ryder_wsu_dissertation_2011.pdf#page=313). The manuscript discusses differences between sources, missing branches and cascade return. The first-escape calculation conditions on the listed lines.
-- The matrix checks use exact Clebsch-Gordan coefficients in the emission convention, with magnetic indices in increasing order in each color. They cover complete triples at integer spins 1, 2, 3, 4 and 7 and half-integer spins 3/2 through 9/2, plus the 30- and 82-dimensional examples. The general proofs are in the paper.
-
-## Other programs
-
-- lines.py contains the 210 NIST ASD Gd I levels up to the higher of the two upper energies. It reproduces the parity and angular momentum counts, the visible wavelength list, and comparisons with the assignments in H. N. Russell, JOSA 40 (1950), 550-575 and the infrared data of Outred. The counts describe possible branches. No missing rate is assigned a numerical value.
-- branches.py checks the exact ranks of all six lists in the expanded comparison and the optimal bounds for the three blue lists using disjoint Fourier coordinates.
-- extensions.py compares the NIST level differences with both Outred wavenumbers. It checks the six-setting optima for the four- and six-color problems by summing Fourier characters exactly. It also checks the five-setting common-polarization construction for higher spins.
-- dynamics.py checks the five-setting construction with independent polarizations, the obstruction at spin 3, the alternating resonant pulse products, the prompt recycling bound, the weak-field trace formula on a coherent state, the power allocation, and the selected squared 6j symbols. The test parameters for the force are dimensionless examples, not fitted atomic parameters.
-- designs.py verifies the common polarization design at spins 4 and 5, the higher spin inequalities and the five-setting construction for two spin-4 colors. The unscaled least eigenvalue on the pair is 33/364.
-- sharp.py checks the Clebsch-Gordan products and exact algebra in the proof of the matching upper bound on the pair.
-- periodic.py evolves the 28-state density matrix, its derivative and the two integrated observables. It checks convergence, trace, positivity at the period boundary, force balance and the force slope by finite differences. These floating point tests are illustrative. The existence and uniqueness proof is analytic.
-- scan.py computes the two fluorescence curves and the sampled peak positions, the dark fixed-space dimensions for two settings, and the relaxation rates in both parity sectors. The final 71 rows contain the detuning parameter and the two populations in the figure. These results use floating point arithmetic.
-- intervals.py proves the switch of sign with the same wave numbers and detunings at durations 1 and 2. It also checks the two slopes with unchanged phases at different middle detunings. It uses 128-bit complex balls in python-flint. The only role of SymPy here is to supply exact Clebsch-Gordan coefficients. The code constructs the generators on matrix units, uses even differences of magnetic indices, differentiates the period propagation, and checks strict bounds on the slopes by interval comparisons.
-- recoil.py computes the no-photon probabilities for the three-pulse experiment, checks the characteristic polynomials and the order reversal after four periods, and prints the points for the plot. It then builds the emission and absorption matrices for nuclear spin 0 and 3/2 and solves for the stationary distributions at scattering events.
-- crossover.py uses rational arithmetic for both sets of branching fractions. It compares the diffusion ratios at relative illuminations 1 and 20, folds the magnetic states by reflection, reconstructs the determinant from 43 integer evaluations and checks the signs of its coefficients and the two brackets for the positive roots. Values printed as decimals are for readability.
-
-The scripts are computational checks of the models in the manuscript. They do not model an apparatus, infer an unmeasured infrared rate, or estimate an equilibrium temperature.
